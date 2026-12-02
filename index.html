@@ -1837,6 +1837,7 @@ body[data-ev="winter"] .boards{--surface:#0f4d2c;--line:#2f8a52;--muted:#cfe8d6}
 body[data-ev="winter"] .boards h2,body[data-ev="winter"] .boards>.hint,body[data-ev="winter"] .boards .disc{color:#fff5e0}
 body[data-ev="winter"] .boards h2::after{content:" 🎄"}
 .holboard .holchips{margin-top:10px}
+.seg.lbtabs.four button{padding-left:4px;padding-right:4px;font-size:13px;letter-spacing:.04em;min-width:0}
 .holboard .d17rows li{padding:10px 12px;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .holboard .d17rows li:nth-child(-n+3){border-color:var(--gold)}
 .holboard .d17rows li:nth-child(-n+3) .cn{color:var(--gold);font-weight:700}
@@ -3679,6 +3680,7 @@ function teamOvr(roster=S.roster){
 //   Coach       his style's position boosts (STYLE_INFO), +3 to anyone who played for him, +1 to the offense when his lean is your formation's
 //   Line        Run line + 86+ back = Ground game, Pass line + 86+ QB = Clean pocket (+3 to the line and him), Balanced line + both = +2 each
 const BOOST_CAP = 10;
+const XMAS_SPIRIT = [3, 2];   // Christmas cards needed on the roster, and the boost each one then gets
 const LEAN_LABEL = {P:"Pass", B:"Balanced", R:"Run"};
 const STYLE_INFO = {
   air:{label:"Air Coryell", short:"Air", lean:"P", boost:{QB:2,WR:2,TE:1}},
@@ -3732,6 +3734,11 @@ function boosts(roster=S.roster){
     else if(ls==="P" && qb && qb[1].ovr>=86) syn("Clean pocket", [qb], 3);
     else if(ls==="B" && rb && qb && rb[1].ovr>=86 && qb[1].ovr>=86) syn("Balanced attack", [rb,qb], 2);
   }
+  // v20 Christmas spirit (a player's idea, John, 2026-12-02: "if you got like 3 Christmas cards in your lineup it would give you a +2 to
+  // all Christmas cards ... in our Christmas pack and secret Santa. Also normal packs too"): three or more Christmas cards on the roster
+  // (a Christmas coach counts as one) and every Christmas player, line and defense gets +2. Any mode a Christmas card can be drafted in.
+  const xm = es.filter(([,p])=>p.v?.fam==="xmas");
+  if(xm.length >= XMAS_SPIRIT[0]) xm.forEach(([k,p])=>{ if(p.pos!=="HC") add(k, "Christmas spirit", XMAS_SPIRIT[1]); });
   Object.values(by).forEach(b=>{ b.n = Math.min(BOOST_CAP, b.list.reduce((s,[,n])=>s+n, 0)); });
   return {by, lean, line:ls, coach:coach && coach[1]};
 }
@@ -4237,9 +4244,9 @@ function finish(w,l,po0,quiet){   // po0: the playoffs the animated season alrea
       <td class="co num" style="--tc:${tierColor(b.ovr)}">${same?"":`${b.ovr}<small class="up">+${diff}</small>`}</td>
     </tr>`;}).join("");
   $("#after").innerHTML = `
-    <div class="verdict ${perfect?"perfect":""}"><h2>${msg[0]}</h2><p>${msg[1]} ${d17 ? d17.practice ? `Practice run on Daily 17-0 #${dlNum(S.daily)}: <span class="nb">${w}-${l}</span> in ${fmtTime(S.draftSecs)}. Not on the board.` : `Daily 17-0 #${dlNum(S.daily)}: <span class="nb">${w}-${l}</span> in ${fmtTime(S.draftSecs)}. Your official try is on the board.` : hol ? `${hol.name}: <span class="nb">${w}-${l}</span>. ${hol.live ? `${hol.pts} points on the Christmas Board.` : "A preview run: points start December 1."}` : dp ? `Daily Packs ${dpDate(S.dp)}, run ${dp.n} of ${DP_RUNS}: ${w}-${l}, ${Math.round(teamOvr())} OVR, drafted in ${fmtTime(S.draftSecs)}. Best today ${dpRec(dp.best)}.` : `Perfect seasons in ${MODES[S.mode].label} · ${LEVELS[S.level].label}: ${r.perfect} of ${r.played}. Titles: ${r.titles||0}.`}${S.filter ? ` <span class="vfilter">Filter: ${esc(filterLabel(S.filter))}.${S.filterOut ? " One spin found nothing left in it and drew from every team." : ""}</span>` : ""}</p>${nearMissHTML(w,l)}
+    <div class="verdict ${perfect?"perfect":""}"><h2>${msg[0]}</h2><p>${msg[1]} ${d17 ? d17.practice ? `Practice run on Daily 17-0 #${dlNum(S.daily)}: <span class="nb">${w}-${l}</span> in ${fmtTime(S.draftSecs)}. Not on the board.` : `Daily 17-0 #${dlNum(S.daily)}: <span class="nb">${w}-${l}</span> in ${fmtTime(S.draftSecs)}. Your official try is on the board.` : hol ? `${hol.name}: <span class="nb">${w}-${l}</span>. ${hol.live ? `${hol.pts} points on the Christmas Board.` : "A preview run: points start December 1."}${hol.xp ? " A Christmas card in every spot: a Christmas pack is yours." : ""}` : dp ? `Daily Packs ${dpDate(S.dp)}, run ${dp.n} of ${DP_RUNS}: ${w}-${l}, ${Math.round(teamOvr())} OVR, drafted in ${fmtTime(S.draftSecs)}. Best today ${dpRec(dp.best)}.` : `Perfect seasons in ${MODES[S.mode].label} · ${LEVELS[S.level].label}: ${r.perfect} of ${r.played}. Titles: ${r.titles||0}.`}${S.filter ? ` <span class="vfilter">Filter: ${esc(filterLabel(S.filter))}.${S.filterOut ? " One spin found nothing left in it and drew from every team." : ""}</span>` : ""}</p>${nearMissHTML(w,l)}
     ${dp ? "" : (L => `<div class="shcard" aria-label="Your result card"><div class="shc-t num">${L[0]}</div><div class="shc-s">${L[1]}</div><div class="shc-p num" id="pctline"></div></div>`)(d17 ? d17ShareLines(w, l, d17) : seasonShareLines(w, l))}
-    <div class="actions">${d17 ? `${d17.practice ? "" : `<button class="btn" id="share">Share your result</button>`}<button class="btn alt" id="again">${d17.practice ? "Practice again" : "Practice the deal"}</button>` : `<button class="btn ${perfect?"alt":""}" id="again">${S.hol ? "Back to Holidays" : "Draft again"}</button><button class="btn alt" id="share">Share</button>`}<button class="btn alt" id="home">Change mode</button><button class="btn alt" id="board">🏆 Leaderboard</button>${lookBtn()}</div>
+    <div class="actions">${d17 ? `${d17.practice ? "" : `<button class="btn" id="share">Share your result</button>`}<button class="btn alt" id="again">${d17.practice ? "Practice again" : "Practice the deal"}</button>` : `${hol && hol.xp ? `<button class="btn" id="holxp">🎁 Open your Christmas pack</button>` : ""}<button class="btn ${perfect?"alt":""}" id="again">${S.hol ? "Back to Holidays" : "Draft again"}</button><button class="btn alt" id="share">Share</button>`}<button class="btn alt" id="home">Change mode</button><button class="btn alt" id="board">🏆 Leaderboard</button>${lookBtn()}</div>
     ${d17 ? "" : `<p class="hint num">Drafted in ${fmtTime(S.draftSecs)}.</p>`}</div>
     ${poHTML}${banked?ringStripHTML(banked):""}
     ${boostsHTML()}
@@ -4250,6 +4257,7 @@ function finish(w,l,po0,quiet){   // po0: the playoffs the animated season alrea
     </div>
     <p class="hint">Team OVR includes boosts. Best possible uses the same spins you got and swaps in the top-rated option each spin offered for that spot.</p>
     <div class="tablewrap"><table class="cmp"><thead><tr><th>Spot</th><th>Your pick</th><th>OVR</th><th>Should have picked</th><th>OVR</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  if($("#holxp")) $("#holxp").onclick = () => holSpiritOpen(hol.xp, () => $("#holxp")?.remove());
   $("#again").onclick = () => S.hol ? (MODE = "holiday", renderHome()) : S.dp ? dpStart() : S.daily ? d17Start() : newDraft(S.level, S.mode, S.off, S.def, S.filter);
   $("#home").onclick = renderHome;
   if($("#share")) $("#share").onclick = () => share(w,l,d17);
@@ -5840,6 +5848,53 @@ function coachSVG(c1, c2){
     <circle cx="54" cy="89" r="4.5" fill="#1d2027"/>
   </svg>`;
 }
+// v20 Christmas coaches (John, 2026-12-02: "make some of them Santa, elves, snowmen ... only the 90+ coaches. Whatever fits their player
+// models and colors"): the 31 Christmas coach cards rated 90 or better each wear one of six characters, in the team's two colors and
+// with the coach's headset. Every other coach card keeps the cap (coachSVG).
+const XMAS_COACH = {santa:"Andy Reid|Joe Gibbs|Kyle Shanahan|Dan Reeves|Bruce Arians", elf:"Mike Holmgren|Mike McCarthy|Don Shula|Jack Del Rio|Ron Rivera",
+  snowman:"Bill Belichick|Sean McDermott|Chan Gailey|Jim Schwartz|Norv Turner|Jeff Fisher", reindeer:"Marty Schottenheimer|Mike Shanahan|Sean McVay|Jim Mora|John Fox",
+  ginger:"Sean Payton|Bill Cowher|Dick Vermeil|Tom Coughlin", nutcracker:"Jon Gruden|Mike Tomlin|John Harbaugh|Brian Billick|Barry Switzer|Bill Parcells"};
+let XMAS_COACH_OF = null;
+const xmasCoachKind = name => (XMAS_COACH_OF ||= new Map(Object.entries(XMAS_COACH).flatMap(([k, l])=>l.split("|").map(n=>[n, k])))).get(name);
+const coachArt = (card, c1, c2) => { const k = card && card.v?.fam==="xmas" && card.ovr >= 90 && xmasCoachKind(card.p.name); return k ? xmasCoachSVG(k, c1, c2) : coachSVG(c1, c2); };
+function xmasCoachSVG(kind, c1, c2){
+  const W = "#fff", K = "#1d2027", SK = "#f1c9a5", ED = `stroke="rgba(255,255,255,.45)" stroke-width="1.5"`;
+  const eyes = (y, dx=9) => `<circle cx="${60-dx}" cy="${y}" r="2.6" fill="${K}"/><circle cx="${60+dx}" cy="${y}" r="2.6" fill="${K}"/>`;
+  const cap = y => `<path d="M38 ${y+26} C38 ${y+8} 49 ${y} 61 ${y} C74 ${y} 83 ${y+9} 83 ${y+24} L83 ${y+26} Z" fill="${c1}" ${ED}/><path d="M60 ${y+24} L99 ${y+24} C97 ${y+31} 89 ${y+34} 80 ${y+34} L60 ${y+31} Z" fill="${c2}" ${ED}/><circle cx="61" cy="${y+1}" r="3.2" fill="${c2}"/>`;
+  const set = (x, y) => `<rect x="${x}" y="${y}" width="11" height="17" rx="5" fill="${K}" stroke="#8a93a3" stroke-width="1.2"/><path d="M${x+6} ${y+17} C${x+7} ${y+29} ${x+17} ${y+31} ${x+25} ${y+28}" stroke="${K}" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="${x+26}" cy="${y+27.5}" r="3.4" fill="${K}" stroke="#8a93a3" stroke-width="1"/>`;
+  const body = {
+    santa:`<path d="M34 42 C36 16 66 4 90 20 C82 22 80 32 86 42 Z" fill="${c1}" ${ED}/><path d="M40 30 C52 18 70 14 84 20" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="93" cy="21" r="7" fill="${W}"/>
+      <circle cx="60" cy="54" r="21" fill="${SK}"/><path d="M36 56 C34 82 50 97 60 97 C70 97 86 82 84 56 C76 66 44 66 36 56 Z" fill="${W}"/>${eyes(50)}
+      <ellipse cx="52" cy="64" rx="10" ry="5" fill="${W}" stroke="#d9dee8" stroke-width="1"/><ellipse cx="68" cy="64" rx="10" ry="5" fill="${W}" stroke="#d9dee8" stroke-width="1"/><circle cx="60" cy="59" r="4.5" fill="#e58d7c"/>
+      <rect x="30" y="36" width="60" height="11" rx="5.5" fill="${W}"/>${set(26, 46)}`,
+    elf:`<path d="M30 52 L18 40 L36 46 Z" fill="${SK}"/><path d="M90 52 L102 40 L84 46 Z" fill="${SK}"/><circle cx="60" cy="56" r="22" fill="${SK}"/>
+      <path d="M36 44 C42 20 58 8 88 6 C76 14 80 32 84 44 Z" fill="${c1}" ${ED}/><circle cx="90" cy="7" r="5.5" fill="#ffd23f" stroke="#8a6a00" stroke-width="1.2"/>
+      <path d="M34 44 L40 36 L46 44 L52 36 L58 44 L64 36 L70 44 L76 36 L82 44 L86 38 L86 48 L34 48 Z" fill="${c2}" ${ED}/>${eyes(57)}
+      <circle cx="46" cy="65" r="4" fill="#f29c8f" opacity=".8"/><circle cx="74" cy="65" r="4" fill="#f29c8f" opacity=".8"/><path d="M52 67 C56 73 64 73 68 67" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M38 82 L46 94 L54 84 L60 94 L66 84 L74 94 L82 82 C74 88 46 88 38 82 Z" fill="${c1}" ${ED}/>${set(27, 50)}`,
+    snowman:`<circle cx="60" cy="60" r="27" fill="#f7fafd" stroke="#c9d6e6" stroke-width="2"/>${eyes(54, 10)}<path d="M60 60 L84 65 L60 68 Z" fill="#ff8a1f" stroke="#c45f00" stroke-width="1"/>
+      ${[46, 52, 59, 66, 73].map((x, i)=>`<circle cx="${x}" cy="${74 + [0, 3.5, 5, 3.5, 0][i]}" r="2" fill="${K}"/>`).join("")}${cap(8)}
+      <path d="M34 82 C46 92 74 92 86 82 L88 91 C74 100 46 100 32 91 Z" fill="${c2}" ${ED}/><path d="M74 90 L84 87 L90 100 L79 100 Z" fill="${c1}" ${ED}/>${set(24, 50)}`,
+    reindeer:`<path d="M44 34 C40 22 32 18 24 20 M38 24 C36 16 30 10 26 8 M40 28 C46 20 46 12 44 8" stroke="#7a4f27" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M76 34 C80 22 88 18 96 20 M82 24 C84 16 90 10 94 8 M80 28 C74 20 74 12 76 8" stroke="#7a4f27" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30" cy="48" rx="9" ry="5" fill="#9b6a3c" transform="rotate(-25 30 48)"/><ellipse cx="90" cy="48" rx="9" ry="5" fill="#9b6a3c" transform="rotate(25 90 48)"/>
+      <ellipse cx="60" cy="58" rx="23" ry="26" fill="#9b6a3c"/><ellipse cx="60" cy="72" rx="15" ry="13" fill="#d2a777"/>${eyes(54, 10)}
+      <circle cx="60" cy="68" r="7.5" fill="#e0242b"/><circle cx="57.5" cy="65.5" r="2.2" fill="${W}" opacity=".8"/>
+      <path d="M40 40 C40 28 49 23 60 23 C71 23 80 28 80 40 Z" fill="${c1}" ${ED}/><rect x="40" y="36" width="40" height="6" rx="3" fill="${c2}"/>
+      <path d="M40 88 C48 96 72 96 80 88 L82 95 C72 100 48 100 38 95 Z" fill="${c1}" ${ED}/><circle cx="60" cy="96" r="4" fill="#ffd23f" stroke="#8a6a00" stroke-width="1"/>${set(28, 52)}`,
+    ginger:`<circle cx="60" cy="60" r="26" fill="#b5713a" stroke="#7d4a20" stroke-width="2.5"/>
+      <path d="M38 50 q4 -6 8 0 t8 0 t8 0 t8 0 t8 0 t4 0" stroke="${W}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="50" cy="60" r="4.2" fill="${W}"/><circle cx="70" cy="60" r="4.2" fill="${W}"/><circle cx="50" cy="60" r="2" fill="${K}"/><circle cx="70" cy="60" r="2" fill="${K}"/>
+      <circle cx="42" cy="70" r="4" fill="${c2}"/><circle cx="78" cy="70" r="4" fill="${c2}"/><path d="M50 72 C55 80 65 80 70 72" stroke="${W}" stroke-width="3" fill="none" stroke-linecap="round"/>${cap(8)}
+      <path d="M60 90 L46 83 L46 97 Z" fill="${c1}" ${ED}/><path d="M60 90 L74 83 L74 97 Z" fill="${c1}" ${ED}/><circle cx="60" cy="90" r="4" fill="${c2}"/>${set(25, 52)}`,
+    nutcracker:`<rect x="40" y="2" width="40" height="34" rx="4" fill="${c1}" ${ED}/><rect x="40" y="27" width="40" height="9" fill="${c2}"/><path d="M60 7 L67 16 L60 25 L53 16 Z" fill="${c2}" ${ED}/>
+      <rect x="33" y="40" width="9" height="26" rx="4" fill="${W}"/><rect x="78" y="40" width="9" height="26" rx="4" fill="${W}"/><rect x="40" y="36" width="40" height="36" rx="6" fill="${SK}"/>
+      <path d="M45 44 L55 46 M75 44 L65 46" stroke="${K}" stroke-width="3" stroke-linecap="round"/>${eyes(51, 9)}<circle cx="47" cy="59" r="3.6" fill="#e9736b"/><circle cx="73" cy="59" r="3.6" fill="#e9736b"/>
+      <path d="M60 60 C52 54 42 58 40 66 C48 64 54 66 60 62 C66 66 72 64 80 66 C78 58 68 54 60 60 Z" fill="${W}" stroke="#c9d0da" stroke-width="1"/>
+      <rect x="46" y="66" width="28" height="18" rx="3" fill="${W}" stroke="#c9d0da" stroke-width="1"/><path d="M53 68 V82 M60 68 V82 M67 68 V82" stroke="#aab3c0" stroke-width="1.6"/>
+      <path d="M28 100 C28 90 38 86 46 86 L74 86 C82 86 92 90 92 100 Z" fill="${c1}" ${ED}/><rect x="26" y="88" width="18" height="6" rx="3" fill="${c2}"/><rect x="76" y="88" width="18" height="6" rx="3" fill="${c2}"/>${set(23, 44)}`};
+  return `<svg class="helm xcoach" viewBox="0 0 120 100" aria-hidden="true">${body[kind]}</svg>`;
+}
 function cardHTML(c, i){
   if(c.hg) return `<button class="pcard t-gronk ${S.packSel===i?"sel":""}" data-i="${i}" style="--c1:#ffe08a;--c2:#fff;--d:${i*0.14}s" aria-label="${esc(c.p.name)}">
     ${hgFace(c.hg, 2)}
@@ -5869,7 +5924,7 @@ function cardHTML(c, i){
   return `<button class="pcard t-${tier.k}${F?` vc vc-${F.cls}`:""} ${S.packSel===i?"sel":""}" data-i="${i}" style="--c1:${c1};--c2:${c2};--d:${i*0.14}s${xmasVars(v)}" aria-label="${esc(name)}${v?`, ${esc(F.label)}: ${esc(v.title)}`:""}">
     <div class="pfront">${tier.k==="legend"||v?.fam==="mythic"?`<i class="pc-ring"></i>`:""}
       <div class="pc-top"><div class="pc-ovr num">${show.ovr?c.ovr:"??"}</div><div class="pc-pos">${pos}</div></div>
-      <div class="pc-art${v?.fam==="mythic"?" mart":""}"><span class="pc-num">${c.t}</span>${F?`<span class="pc-stamp">${F.label}</span>`:""}${p.pos==="HC" ? coachSVG(c1,c2) : ((!p.unit && (v?.fam==="mythic" && mythArt(p, 2) || isSeasonFam(v?.fam) && seasonArt(p, 2, v.fam) || (packSpr() || v) && sprImg(p, {team:c.t, hof:packHof(), scale:2, look:v ? {cue:POSE_CUE[v.pose]} : undefined}))) || helmetSVG(c1,c2))}${markHTML(v)}</div>
+      <div class="pc-art${v?.fam==="mythic"?" mart":""}"><span class="pc-num">${c.t}</span>${F?`<span class="pc-stamp">${F.label}</span>`:""}${p.pos==="HC" ? coachArt(c,c1,c2) : ((!p.unit && (v?.fam==="mythic" && mythArt(p, 2) || isSeasonFam(v?.fam) && seasonArt(p, 2, v.fam) || (packSpr() || v) && sprImg(p, {team:c.t, hof:packHof(), scale:2, look:v ? {cue:POSE_CUE[v.pose]} : undefined}))) || helmetSVG(c1,c2))}${markHTML(v)}</div>
       <div class="pc-name">${esc(name)}</div>
       <div class="pc-meta num">${esc(c.t)} · ${dec(c.d)}</div>
       ${v?`<div class="pc-line vt">${esc(v.title)}</div>`:`<div class="pc-line num">${esc(line)}</div>`}
@@ -6427,7 +6482,7 @@ function openCard(card, ctx="ring"){
   const name = card.gronk ? "Baby GOAT" : p.unit ? `${p.season} ${nick}` : p.name, pos = card.gronk ? "ANY" : p.unit ? (p.pos==="OL"?"OL":"DEF") : p.pos;
   // A Mythic shows its two gold frames (mythURL scale 4) in a .mart box, toggled by this view's own interval (cleared in close()).
   const myth = v?.fam==="mythic" && !p.unit;
-  const spr = card.gronk ? gronkImg(4) : p.pos==="HC" ? coachSVG(c1,c2) : (!p.unit && (full || packSpr()) && (myth && mythArt(p, 4) || isSeasonFam(fam) && seasonArt(p, 4, fam) || sprImg(p, {team:card.t, hof:full || packHof(), scale:4, look:v ? {cue:POSE_CUE[v.pose]} : undefined}))) || helmetSVG(c1,c2);
+  const spr = card.gronk ? gronkImg(4) : p.pos==="HC" ? coachArt(card,c1,c2) : (!p.unit && (full || packSpr()) && (myth && mythArt(p, 4) || isSeasonFam(fam) && seasonArt(p, 4, fam) || sprImg(p, {team:card.t, hof:full || packHof(), scale:4, look:v ? {cue:POSE_CUE[v.pose]} : undefined}))) || helmetSVG(c1,c2);
   const le = !!(r && r.le && title && r.le.includes(title)), rec = r && r.rec;
   const D = key ? DESC.get(key) : null;
   const own = (v && v.desc) || (legend && D && D.vdesc) || (D && D.blurb), text = card.gronk ? p.stats : own || descFor(p);
@@ -7582,8 +7637,8 @@ const HOL_BOARDS = ["trivia", "packs", "santa", "nice"];   // the games with a d
 const holTint = g => { if(g) document.body.dataset.hol = g; else delete document.body.dataset.hol; };
 const HOL_RULES = {
   trivia:"Ten real stat lines from Christmas and New Year's games. Pick who did it from four players. Fifteen seconds a question, and the faster you get it right the more it pays: 10 points inside a second, down to 4. Stuck? The hint shows the matchup and halves the points. Every right answer is a first down on the snowy field and every miss is a tackle: go 10 for 10 for a touchdown and a God pack.",
-  packs:"A Packs season on Easy where every skill card that can be is a Christmas card. It is snowing: your runner, your line and your defense count more, your passing game counts less. 5 points a win, 15 more for 17-0.",
-  santa:"Every pack holds one wrapped card, rated 85 or better. Unwrap it and keep it, or regift it for another: three regifts a draft. 5 points a win, 15 more for 17-0.",
+  packs:"A Packs season on Easy where every skill card that can be is a Christmas card. It is snowing: your runner, your line and your defense count more, your passing game counts less. Three Christmas cards in your lineup give each of them +2. 5 points a win, 15 more for 17-0. Go 17-0 with a Christmas card in every spot and win a Christmas pack, once a day.",
+  santa:"Every pack holds one wrapped card, rated 85 or better. Unwrap it and keep it, or regift it for another: three regifts a draft. Three Christmas cards in your lineup give each of them +2. 5 points a win, 15 more for 17-0.",
   nice:"Ten real stat lines from Christmas and New Year's games. Nice if his team won, naughty if it lost. Ten seconds a call, and the faster you call it right the more it pays: 10 points inside a second, down to 4. Stuck? The hint shows the final score, but not who had which, and halves the points. Every right call is a first down on the snowy field and every miss is a tackle: go 10 for 10 for a touchdown and a God pack.",
   advent:"One door a day from December 1 to 25. Behind it: a Christmas card for your Ring of Honor and 25 points. Open every door, all 25 days, and you earn a secret 100 overall Christmas card."};
 const testHol = () => location.hash==="#test-holiday";
@@ -7638,7 +7693,8 @@ async function holBoardFill(tab, day){
 // A full screen like the Leaderboards, so it wears their Christmas page (John, 2026-12-01: "The Christmas board needs to look like the leaderboard as well").
 function holBoardSheet(tab="month", day=dlKey()){
   $("#ov")?.remove(); window.scrollTo(0, 0);
-  $("#app").innerHTML = `${header(`<button class="ghost" id="back">Home</button>`)}<section class="lboard boards holboard"><h2>Christmas Board</h2>${holBoardHTML(tab, day)}</section>`;
+  $("#app").innerHTML = `${header(`<button class="ghost" id="back">Home</button>`)}<section class="lboard boards holboard"><h2>Christmas Board</h2><div class="lbbar">${lbTabsHTML("xmas")}</div>${holBoardHTML(tab, day)}</section>`;
+  lbTabsWire();
   $("#back").onclick = renderHome; if($("#homebtn")) $("#homebtn").onclick = renderHome;
   document.querySelectorAll("[data-holtab]").forEach(b=>b.onclick=()=>holBoardSheet(b.dataset.holtab, day));
   document.querySelectorAll("[data-holday]").forEach(b=>b.onclick=()=>holBoardSheet(tab, b.dataset.holday));
@@ -7661,10 +7717,10 @@ async function holAwardOpen(){
 function holAwardPack(a){
   const z = SEASONS.find(x=>x.k==="xmas"), keys = shuffle(z.cards.filter(k=>k!==XMAS_SECRET && z.ovr[k] >= 90 && byKey().get(k))).slice(0, 3), ord = ["1st","2nd","3rd"][a.place - 1];
   $("#ov")?.remove();
-  holSheet("Christmas Pack", `<p>You placed ${ord} in ${esc(HOL_GAMES[a.game][0])} on ${d17Date(a.day)}. Keep one for your Ring of Honor.</p><div class="holpk">${keys.map(k=>`<button class="btn alt" data-holkeep="${esc(k)}"><b>${z.ovr[k]}</b> ${esc(k.split("|")[0])}<small>${esc(z.lines[k] || "")}</small></button>`).join("")}</div>`, "", null, HOL_GAMES[a.game][2]);
+  holSheet("Christmas Pack", `<p>${a.why ? esc(a.why) : `You placed ${ord} in ${esc(HOL_GAMES[a.game][0])} on ${d17Date(a.day)}.`} Keep one for your Ring of Honor.</p><div class="holpk">${keys.map(k=>`<button class="btn alt" data-holkeep="${esc(k)}"><b>${z.ovr[k]}</b> ${esc(k.split("|")[0])}<small>${esc(z.lines[k] || "")}</small></button>`).join("")}</div>`, "", null, HOL_GAMES[a.game][2]);
   $("#closeov").hidden = true; $("#ov").onclick = null;
   document.querySelectorAll("[data-holkeep]").forEach(b=>b.onclick=()=>{ const k = b.dataset.holkeep, p = byKey().get(k), base = seasonBase(p);
-    ringBankCards([{p, t:base.t, d:base.d, ovr:z.ovr[k], v:seasonV(z, p, base, "TOP 3")}]); $("#ov")?.remove(); toast(`${p.name} is in your Ring of Honor.`); if($(".home")) renderHome(); });
+    ringBankCards([{p, t:base.t, d:base.d, ovr:z.ovr[k], v:seasonV(z, p, base, a.why ? "17-0" : "TOP 3")}]); a.done?.(); $("#ov")?.remove(); toast(`${p.name} is in your Ring of Honor.`); if($(".home")) renderHome(); });
 }
 // v20 Home: a grid of big matte tiles, one a mode, words only; a tile opens that mode's own screen (its levels, or its games) with a
 // back button. renderHome draws the old Home and homeCards swaps the tab row and the list for the tiles.
@@ -7725,6 +7781,7 @@ function holHomeHTML(){
 }
 function wireHolHome(){
   holAwardsPoll(); if($("#holaward")) $("#holaward").onclick = holAwardOpen;
+  ["packs", "santa"].some(g=>holSpiritOpen(g));
   document.querySelectorAll("[data-hol]").forEach(b=>b.onclick=()=>{
     const g = b.dataset.hol, x = holToday()[g];
     if(g==="board") return holBoardSheet();
@@ -7736,7 +7793,17 @@ function wireHolHome(){
   });
 }
 function holPacksStart(game){ holMark(game, {started:1}); holTint(game); newDraft("beginner", "packs", "shotgun", "43", null, null, null, game); }
-function holSave(w, l){ const pts = holScore(S.hol, holSeasonPts(w, l), dlKey(), teamOvr()*10); return {pts, name:HOL_GAMES[S.hol][0], live:holLive()}; }
+function holSave(w, l){ const pts = holScore(S.hol, holSeasonPts(w, l), dlKey(), teamOvr()*10), g = S.hol;
+  if(l===0 && holLive() && !holToday()[g]?.xp && SLOTS.every(s=>S.roster[s.key]?.v?.fam==="xmas")) holMark(g, {xp:1});   // 1: a Christmas pack earned, 2: opened
+  return {pts, name:HOL_GAMES[g][0], live:holLive(), xp:holToday()[g]?.xp===1 ? g : null}; }
+// The all-Christmas 17-0 (a player's idea, John, 2026-12-02: "if you win with all Christmas cards a special pack"; "Go"): a 17-0 in
+// Christmas Packs or Secret Santa with a Christmas card in every spot wins the Christmas pack the day's top three win, once a day a game.
+// It opens from the result screen, or on the next Holidays screen that day if it was left shut.
+function holSpiritOpen(g, done){
+  if(holToday()[g]?.xp!==1) return false;
+  holAwardPack({game:g, day:dlKey(), why:`A 17-0 with a Christmas card in every spot in ${HOL_GAMES[g][0]}.`, done:() => { holMark(g, {xp:2}); done?.(); }});
+  return true;
+}
 // The Advent door: one Christmas card the Ring does not hold yet (any card once it holds them all), banked like a reward card.
 function holAdvent(){
   const md = mdOf(SEASON_NOW ?? Date.now()); if(!testHol() && !(md >= "12-01" && md <= "12-25")) return toast("The calendar's doors run December 1 to 25.");
@@ -7745,6 +7812,21 @@ function holAdvent(){
   const card = {p, t:b.t, d:b.d, ovr:z.ovr ? z.ovr[k] : b.ovr, v:seasonV(z, p, b, "ADVENT")};
   ringBankCards([card]); const pts = holScore("advent", 25); holMark("advent", {card:k}); advRemind();   // the door keeps its card, so the calendar can show it; today's reminders come off
   pullShow([card], () => holAdventCal(`<p><b>${esc(z.name)}: ${esc(p.name)}</b></p><p>${esc(z.lines[k] || "")}</p><p class="hint">In your Ring of Honor.${holLive() ? ` +${pts} points.` : ""}</p>`));
+}
+// Door 1 for everyone (John, 2026-12-02: "give everyone the day 1 present in the advent calendar the next time they log in ... since we
+// were behind on day 1"). Once, on a start from December 2 to 25 with door 1 still shut: a Christmas card goes in the Ring and door 1
+// opens, so the 25 door prize is still in reach. No points: the server takes a day's row only on that day. Waits for Home to be clear.
+function holDoor1(tries=0){
+  const now = new Date(SEASON_NOW ?? Date.now()), key = now.getFullYear() + "-12-01";
+  if(testWin() || !holLive() || now.getMonth()!==11 || holDoorDay() < 2) return;
+  const all = holLoad(); if(all.days[key]?.advent?.pts!=null) return;
+  if($("#ov") || document.querySelector(".pullshow,.overlay") || !document.querySelector(".hc-grid")){ if(tries < 40) setTimeout(() => holDoor1(tries + 1), 3000); return; }
+  const z = SEASONS.find(x=>x.k==="xmas"), ring = loadRing(), keys = z.cards.filter(k=>k!==XMAS_SECRET && byKey().get(k)), fresh = keys.filter(k=>!(ring.p[k] && (ring.p[k].v||[]).some(t=>t.startsWith(z.name + ":"))));
+  const k = (fresh.length ? fresh : keys)[rnd((fresh.length ? fresh : keys).length)], p = byKey().get(k), b = seasonBase(p);
+  const card = {p, t:b.t, d:b.d, ovr:z.ovr ? z.ovr[k] : b.ovr, v:seasonV(z, p, b, "ADVENT")};
+  (all.days[key] ||= {}).advent = {...all.days[key].advent, pts:0, ts:Date.now(), card:k, gift:1}; store.set(holStoreKey(), all);
+  ringBankCards([card]);
+  pullShow([card], () => holAdventCal(`<p><b>Door 1 is on us: ${esc(p.name)}</b></p><p>We were late with the calendar on December 1, so everyone gets that door's card. It is in your Ring of Honor, and door 1 counts toward all 25.</p>`));
 }
 // The calendar (John, 2026-12-01: "The advent calendar needs to show the players you pull"): 25 doors, an opened door shows its card,
 // today's door glows until it is opened. Doors opened before the card was kept show a gift.
@@ -9298,6 +9380,11 @@ async function renderBoard(mode, level){
 // 2026-11-09 (owner): Daily = the four daily games. Me: today's Daily 17-0, Daily Packs, TD Trivia, NFL Trivia cards. Global: chips pick ONE
 // board (lbState().dboard), open signed out (Packs signs in itself), a hint line while a board's function is missing. More: ELO, Ring, ranks.
 const LB_TABS = [["seasons","Seasons"],["daily","Daily"],["more","More"]];
+// While the Holidays are open a fourth tab opens the Christmas Board (John, 2026-12-02: "add the Christmas board after More"). It is its
+// own screen (holBoardSheet) with the same tab row, so the stored tab stays one of the three.
+const lbTabs = () => holOpen() ? [...LB_TABS, ["xmas","Christmas"]] : LB_TABS;
+const lbTabsHTML = cur => `<div class="seg lbtabs${lbTabs().length > 3 ? " four" : ""}" role="tablist" aria-label="Leaderboard">${lbTabs().map(([k,l])=>`<button role="tab" aria-selected="${cur===k}" data-lbtab="${k}">${l}</button>`).join("")}</div>`;
+const lbTabsWire = () => document.querySelectorAll("[data-lbtab]").forEach(b=>b.onclick=()=>{ if(b.dataset.lbtab==="xmas") return holBoardSheet(); lbSet({tab:b.dataset.lbtab}); renderBoards(); });
 const LB_AREA = {packs:"seasons", classic:"seasons", full:"seasons", daily:"daily", d17:"daily", td:"daily", nt:"daily", dp:"daily", ring:"more", ranks:"more", elo:"more"};
 const LB_DAY = [["d17","17-0"],["dp","Packs"],["td","TD Trivia"],["nt","NFL Trivia"]];
 const lbKey = () => testWin() ? "seventeen-lbtab-test" : "seventeen-lbtab";
@@ -9322,7 +9409,7 @@ const profMine = () => profGet() || profBest();
 function podTile(c, attr=""){
   if(!c) return `<div class="podc nil"><span>17–0</span></div>`;
   const p = c.p, v = c.v, fam = v ? v.fam : "", [, , c1, c2] = TEAMS[c.t] || [,,"#28406a","#93a6c4"];
-  const art = p.pos==="HC" ? coachSVG(c1,c2) : (fam==="mythic" && mythArt(p, 2) || isSeasonFam(fam) && seasonArt(p, 2, fam) || sprImg(p, {team:c.t, hof:true, scale:2, look:v ? {cue:POSE_CUE[v.pose]} : undefined})) || helmetSVG(c1,c2);
+  const art = p.pos==="HC" ? coachArt(c,c1,c2) : (fam==="mythic" && mythArt(p, 2) || isSeasonFam(fam) && seasonArt(p, 2, fam) || sprImg(p, {team:c.t, hof:true, scale:2, look:v ? {cue:POSE_CUE[v.pose]} : undefined})) || helmetSVG(c1,c2);
   return `<button class="podc" ${attr} style="--c1:${c1};--c2:${c2}" aria-label="${esc(p.name)}"><b class="num">${c.ovr}</b>${art}<small>${esc(p.name.split(" ").slice(-1)[0])}</small></button>`;
 }
 // The row at the top of the Leaderboards (John, 2026-12-01: "at top of the leaderboard somewhere where they pick the player") and its picker: the Ring's cards, best first.
@@ -9352,7 +9439,7 @@ async function podium(box, names, q, off=0){
   if(signedIn() && !testWin()) box.querySelectorAll("ol.d17rows:not(.gbpin) > li").forEach((li, i)=>{ const place = i + 1 - off; if(place < 1 || li.classList.contains("me")) return;
     li.classList.add("tapfr"); li.onclick = () => frTap((li.querySelector(".cn")?.textContent || "").replace(/^\D*\d+\.\s*/, "") || "Player", {...q, p_place:place}); });
   const tok = box._pod = (box._pod || 0) + 1;
-  const paint = cards => { box.querySelector(".podium")?.remove(); const at = box.querySelector("ol"); if(!at) return; at.insertAdjacentHTML("beforebegin", podiumHTML(names, cards));
+  const paint = cards => { box.querySelector(".podium")?.remove(); const at = box.querySelector("ol"); if(!at) return; at.insertAdjacentHTML(at.classList.contains("gbrows") ? "afterbegin" : "beforebegin", podiumHTML(names, cards));   // the Seasons list scrolls inside the screen: its podium rides at the top of that scroll, so the list is as tall as it was (John, 2026-12-02)
     box.querySelectorAll("[data-podc]").forEach(b=>b.onclick=()=>{ const c = PROF.cards[+b.dataset.podc]; if(c) openCard(c, "podium"); }); };
   paint([]);
   if(testWin() || !cloudOn()) return;
@@ -9428,7 +9515,7 @@ function renderBoards(area, view){
   <section class="lboard boards">
     <h2>Leaderboards</h2>
     ${profRowHTML()}
-    <div class="lbbar">${seg(LB_TABS, tab, "lbtab", "Leaderboard")}${lbCloud() ? seg([["global","Global"],["me","Me"]], v, "lbview", "Board", " lbview") : ""}</div>
+    <div class="lbbar">${lbTabs().length > 3 ? lbTabsHTML(tab) : seg(LB_TABS, tab, "lbtab", "Leaderboard")}${lbCloud() ? seg([["global","Global"],["me","Me"]], v, "lbview", "Board", " lbview") : ""}</div>
     ${body}
     ${(id => id ? `<p class="disc">Device id ${esc(String(id).slice(0, 8))}. Quote it to have this device's play stats deleted (see Privacy).</p>` : "")(evOn() ? store.get("seventeen-device", "") : "")}
   </section>`;
@@ -9437,7 +9524,7 @@ function renderBoards(area, view){
   $("#back").onclick = renderHome; $("#homebtn").onclick = renderHome; wireLook();
   if($("#profpick")) $("#profpick").onclick = profPick;
   wireSignIn("lbsignin", () => renderBoards(null, "global"));
-  document.querySelectorAll("[data-lbtab]").forEach(b=>b.onclick=()=>{ lbSet({tab:b.dataset.lbtab}); renderBoards(); });
+  lbTabsWire();
   document.querySelectorAll("[data-lbview]").forEach(b=>b.onclick=()=>{ lbSet({view:b.dataset.lbview}); renderBoards(); });
   document.querySelectorAll("[data-lbmode]").forEach(b=>b.onclick=()=>{ lbSet({mode:b.dataset.lbmode}); renderBoards(); });
   document.querySelectorAll("[data-lblevel]").forEach(b=>b.onclick=()=>{ lbSet({level:b.dataset.lblevel}); renderBoards(); });
@@ -9470,9 +9557,9 @@ async function lbSeasonsFill(mode, level, sort){
   podium(box, rows.slice(0, 3).map(label), {p_board:most ? "seasons_most" : "seasons_fast", p_mode:mode, p_level:level});
   const ol = box.querySelector(".gbrows"); if(!ol) return;
   const pinH = (box.querySelector(".gbpin")||{offsetHeight:0}).offsetHeight;
-  ol.style.maxHeight = Math.max(104, Math.floor(innerHeight - ol.getBoundingClientRect().top - pinH - 16)) + "px";
+  ol.style.maxHeight = Math.max(150, Math.floor(innerHeight - ol.getBoundingClientRect().top - pinH - 16)) + "px";
   const over = document.documentElement.scrollHeight - innerHeight;   // the screen's bottom padding and the device line: trim until the page itself does not scroll
-  if(over > 0) ol.style.maxHeight = Math.max(104, ol.clientHeight - Math.ceil(over) - 1) + "px";   // 104: three rows, under the podium on a short phone
+  if(over > 0) ol.style.maxHeight = Math.max(150, ol.clientHeight - Math.ceil(over) - 1) + "px";
 }
 const lbNum = v => Number.isFinite(+v) ? Math.max(0, Math.round(+v)) : 0;
 
@@ -10788,6 +10875,7 @@ const DISCLAIMER = "Unofficial fan game. Not affiliated with the NFL, NFLPA, any
 renderHome(); firstRunPick();
 appleWebReturn().catch(e => console.warn("[cloud] Apple web return", e));   // a Sign in with Apple round trip lands here (2026-11-07)
 linkBoot();   // v14 lane S: ?c= / ?f= and the app's incoming links, once Home is up
+setTimeout(holDoor1, 1500);   // v20: door 1 of the calendar, given once to everyone who missed it
 advRemind(); playRemind();   // v20: the Advent reminders, set again for the doors still to come; the daily and come-back reminders
 pushBoot();   // v17: the push listeners (a cold-start tap is held for them) and the start-up register
 setTimeout(cloudBoot, 0);   // after Home is on screen: never blocks it
