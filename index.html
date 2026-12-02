@@ -1831,7 +1831,15 @@ body.retro[data-ev="winter"]::before{animation-timing-function:steps(9,end)}
 /* v20 Christmas title (John, 2026-11-29: "the 17 to have a christmas hat on it and the 0 to be like a christmas wreath", no frame of
    lights, no gradient, "a red christmasy background"): flat cream digits on a matte red page, a Santa hat on the 17, and the 0 a green
    wreath with its own lights and a red bow. The decorations are pseudo-elements: no room, no tap. */
-body[data-ev="winter"]:has(.home){background:#8a1a21;background-image:none}   /* Home only: the game screens keep their own page */
+body[data-ev="winter"]{background:#8a1a21;background-image:none;--muted:#e6d8cc}   /* every screen (John, 2026-12-01: "the whole entire app is updated to the new look"); it was Home and Leaderboards only */
+/* Leaderboards in Christmas colors like Home (John, 2026-12-01: "We need to update the leaderboards for Christmas it looks dumb"): pine cards, cream lines, gold stays gold */
+body[data-ev="winter"] .boards{--surface:#0f4d2c;--line:#2f8a52;--muted:#cfe8d6}
+body[data-ev="winter"] .boards h2,body[data-ev="winter"] .boards>.hint,body[data-ev="winter"] .boards .disc{color:#fff5e0}
+body[data-ev="winter"] .boards h2::after{content:" 🎄"}
+.holboard .holchips{margin-top:10px}
+.holboard .d17rows li{padding:10px 12px;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.holboard .d17rows li:nth-child(-n+3){border-color:var(--gold)}
+.holboard .d17rows li:nth-child(-n+3) .cn{color:var(--gold);font-weight:700}
 body[data-ev="winter"] .home h1{position:relative;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff5e0;text-shadow:0 .04em 0 #4d0a10}
 /* Winter only: outside it the spans stay plain inline text, because iPhone Safari does not paint the h1's gold background-clip:text through an inline-block or positioned child (build 41 showed no title) */
 body[data-ev="winter"] .home h1 .l1,body[data-ev="winter"] .home h1 .l7,body[data-ev="winter"] .home h1 .l0{position:relative;display:inline-block;padding:.09em 0 .07em;margin:-.09em 0 -.07em}   /* the digits stand taller than the line box and background-clip:text cut their tops: pad the box, cancel it with the margin */
@@ -1848,7 +1856,7 @@ body[data-ev="winter"] .home .tag{color:#ffe9c2}
 body[data-ev="winter"] .home h1 .l0::before{content:"";position:absolute;inset:.09em 0 .07em;background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Ccircle cx=%2259.6%22 cy=%2213.9%22 r=%224.6%22 fill=%22%23ffd23f%22 stroke=%22%230d4023%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2275.1%22 cy=%2227.7%22 r=%224.6%22 fill=%22%23ff4d4d%22 stroke=%22%230d4023%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2281.0%22 cy=%2250.0%22 r=%224.6%22 fill=%22%235cb2ff%22 stroke=%22%230d4023%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2275.1%22 cy=%2272.3%22 r=%224.6%22 fill=%22%23ffffff%22 stroke=%22%230d4023%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2224.9%22 cy=%2272.3%22 r=%224.6%22 fill=%22%235cb2ff%22 stroke=%22%230d4023%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2219.0%22 cy=%2250.0%22 r=%224.6%22 fill=%22%23ffffff%22 stroke=%22%230d4023%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2224.9%22 cy=%2227.7%22 r=%224.6%22 fill=%22%23ffd23f%22 stroke=%22%230d4023%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2240.4%22 cy=%2213.9%22 r=%224.6%22 fill=%22%23ff4d4d%22 stroke=%22%230d4023%22 stroke-width=%221.2%22/%3E%3C/svg%3E') center/100% 100% no-repeat;animation:xmglow 1.6s ease-in-out infinite}
 body[data-ev="winter"] .home h1 .l0::after{content:"";position:absolute;left:50%;bottom:.07em;width:.3em;height:.18em;margin-left:-.15em;background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22%3E%3Cpath d=%22M50 22 L8 4 L8 40 Z M50 22 L92 4 L92 40 Z%22 fill=%22%23d62839%22/%3E%3Cpath d=%22M44 26 L34 58 L48 46 Z M56 26 L66 58 L52 46 Z%22 fill=%22%23a81c2b%22/%3E%3Ccircle cx=%2250%22 cy=%2222%22 r=%2210%22 fill=%22%23ff4d4d%22/%3E%3C/svg%3E') center/contain no-repeat}
 /* A green garland round the whole screen (John, 2026-11-29: "a green wreath around the whole screen like an outline"): one fixed frame, no tap. */
-body[data-ev="winter"]:has(.home)::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;
+body[data-ev="winter"]::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;
   background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 14%22%3E%3Cellipse cx=%228%22 cy=%226%22 rx=%228%22 ry=%224%22 fill=%22%231d8a47%22 transform=%22rotate%28-24 8 6%29%22/%3E%3Cellipse cx=%2220%22 cy=%229%22 rx=%228%22 ry=%224%22 fill=%22%23126a35%22 transform=%22rotate%2824 20 9%29%22/%3E%3Cellipse cx=%2214%22 cy=%227%22 rx=%227%22 ry=%223.2%22 fill=%22%232aa35a%22 transform=%22rotate%288 14 7%29%22/%3E%3Ccircle cx=%2227%22 cy=%227%22 r=%222.6%22 fill=%22%23e0303f%22/%3E%3C/svg%3E') 0 0/28px 14px repeat-x,url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 14%22%3E%3Cellipse cx=%228%22 cy=%226%22 rx=%228%22 ry=%224%22 fill=%22%231d8a47%22 transform=%22rotate%28-24 8 6%29%22/%3E%3Cellipse cx=%2220%22 cy=%229%22 rx=%228%22 ry=%224%22 fill=%22%23126a35%22 transform=%22rotate%2824 20 9%29%22/%3E%3Cellipse cx=%2214%22 cy=%227%22 rx=%227%22 ry=%223.2%22 fill=%22%232aa35a%22 transform=%22rotate%288 14 7%29%22/%3E%3Ccircle cx=%2227%22 cy=%227%22 r=%222.6%22 fill=%22%23e0303f%22/%3E%3C/svg%3E') 14px 100%/28px 14px repeat-x,url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 28%22%3E%3Cg transform=%22translate%2814 0%29 rotate%2890%29%22%3E%3Cellipse cx=%228%22 cy=%226%22 rx=%228%22 ry=%224%22 fill=%22%231d8a47%22 transform=%22rotate%28-24 8 6%29%22/%3E%3Cellipse cx=%2220%22 cy=%229%22 rx=%228%22 ry=%224%22 fill=%22%23126a35%22 transform=%22rotate%2824 20 9%29%22/%3E%3Cellipse cx=%2214%22 cy=%227%22 rx=%227%22 ry=%223.2%22 fill=%22%232aa35a%22 transform=%22rotate%288 14 7%29%22/%3E%3Ccircle cx=%2227%22 cy=%227%22 r=%222.6%22 fill=%22%23e0303f%22/%3E%3C/g%3E%3C/svg%3E') 0 0/14px 28px repeat-y,url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 28%22%3E%3Cg transform=%22translate%2814 0%29 rotate%2890%29%22%3E%3Cellipse cx=%228%22 cy=%226%22 rx=%228%22 ry=%224%22 fill=%22%231d8a47%22 transform=%22rotate%28-24 8 6%29%22/%3E%3Cellipse cx=%2220%22 cy=%229%22 rx=%228%22 ry=%224%22 fill=%22%23126a35%22 transform=%22rotate%2824 20 9%29%22/%3E%3Cellipse cx=%2214%22 cy=%227%22 rx=%227%22 ry=%223.2%22 fill=%22%232aa35a%22 transform=%22rotate%288 14 7%29%22/%3E%3Ccircle cx=%2227%22 cy=%227%22 r=%222.6%22 fill=%22%23e0303f%22/%3E%3C/g%3E%3C/svg%3E') 100% 14px/14px 28px repeat-y}
 @keyframes xmglow{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){body[data-ev="winter"] .home h1 .l0::before{animation:none}}
@@ -1868,6 +1876,14 @@ body.retro[data-ev="fourth"]::before{--b1:radial-gradient(circle,transparent 0 3
 .modes.hol .mode .go small{display:block;font-size:11px;line-height:1.25}
 .modes.hol .mode .go .holst{color:var(--c);font-weight:700}
 .nn{width:100%;max-width:420px;margin:0 auto;padding:18px 16px;text-align:center;display:flex;flex-direction:column;gap:10px}
+.advgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0}
+.advd{position:relative;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:#17783f;border:2px solid #23914d;color:#fff5e0;font-family:var(--font-label);font-weight:800;font-size:16px;overflow:hidden}
+.advd.open{background:#8a1a21;border-color:#ffd23f}
+.advd.open img,.advd.open svg{width:78%;height:auto;image-rendering:pixelated}
+.advd.open small{font-size:9px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.advd i{position:absolute;top:1px;left:4px;font-style:normal;font-size:10px;color:#ffd23f}
+.advd.today{border-color:#ffd23f;box-shadow:0 0 12px #ffd23f}
+.advd.miss{opacity:.35}
 .nn-h{font-size:34px;line-height:1.05;margin:8px 0 0}
 .nn-when{color:var(--muted);margin:0}
 .nn-line{font-size:20px;font-weight:700;margin:6px 0;color:#ffd23f}
@@ -1923,6 +1939,138 @@ body[data-ev="winter"] .field::before{content:"";display:block!important;positio
 @keyframes hcfly{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(-10px,-6px) rotate(2deg)}}
 .hc-tx small{font-family:var(--font-label);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:4px}
 .hc-top{display:flex;align-items:center;gap:10px;width:100%;max-width:420px}.hc-back{min-height:44px}
+/* v20: every screen behind a Home tile wears the tile's look (John, 2026-12-01: "a color and same style for all areas depending on difficulty and the game mode"). Only under .hc-top, so the old tab row the suite drives keeps its rows. */
+.home:has(.hc-top) .mode{position:relative;border:0;border-radius:3px;background:var(--c);background:color-mix(in srgb,var(--c) 72%,#000);box-shadow:inset 0 -6px 0 rgba(0,0,0,.3);transition:none}
+.home:has(.hc-top) .mode:hover{transform:none}
+.home:has(.hc-top) .mode:active{box-shadow:inset 0 -2px 0 rgba(0,0,0,.3);transform:translateY(2px)}
+.home:has(.hc-top) .mode .go b{color:#fff;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.home:has(.hc-top) .mode .go small,.home:has(.hc-top) .modes.hol .mode .go .holst{color:#fff}
+.home:has(.hc-top) .mode .go{padding-bottom:16px}
+.home:has(.hc-top) .modes:not(.daily) .mode .go{padding-top:20px;padding-bottom:24px}
+.home:has(.hc-top) .modes:not(.daily) .mode .go b{font-size:40px}
+.home:has(.hc-top) .mode .info{color:#fff;border-left:0}
+.home:has(.hc-top) .mode .info:hover{background:rgba(0,0,0,.15)}
+.home:has(.hc-top) .mode .prac{bottom:12px;background:rgba(0,0,0,.35);border-color:#fff;color:#fff}
+.home:has(.hc-top) .modes.hol .mode .go{padding:10px 12px 16px}
+.home:has(.hc-top) .modes.hol .mode .go b{font-size:20px;padding-right:30px}
+.home:has(.hc-top) .modes.hol .go::after{position:absolute;top:8px;right:8px;font-size:24px;line-height:1}
+.home:has(.hc-top) .go[data-hol="trivia"]::after{content:"\2753"}.home:has(.hc-top) .go[data-hol="packs"]::after{content:"\1F381"}.home:has(.hc-top) .go[data-hol="santa"]::after{content:"\1F385"}
+.home:has(.hc-top) .go[data-hol="nice"]::after{content:"\1F607"}.home:has(.hc-top) .go[data-hol="advent"]::after{content:"\1F4C5"}.home:has(.hc-top) .go[data-hol="board"]::after{content:"\1F3C6"}
+/* v20: the podium over every global board (John, 2026-12-01: "an olympic style podium", gold in the middle, silver and bronze a step lower) */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:12px auto 10px;max-width:400px}
+.pod{flex:1 1 0;min-width:0;max-width:118px;display:flex;flex-direction:column;align-items:center}
+.podm{position:relative;z-index:2;font-size:24px;line-height:1;margin-bottom:-11px}
+.podc{position:relative;width:100%;max-width:90px;aspect-ratio:5/7;border-radius:8px;border:2px solid var(--c2,#93a6c4);background:linear-gradient(170deg,var(--c1,#28406a),#0b1424 85%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:4px 2px;overflow:hidden;color:#fff}
+.podc b{position:absolute;top:10px;left:5px;font-size:15px;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.podc img,.podc svg{width:68%;height:auto;image-rendering:pixelated}
+.podc small{font-family:var(--font-label);font-weight:700;font-size:10px;letter-spacing:.04em;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podc.nil{border-style:dashed;justify-content:center;color:rgba(255,255,255,.35);font-family:var(--font-display);font-size:18px}
+.pod.p1 .podc{border-color:#ffd23f;box-shadow:0 0 14px rgba(255,210,63,.55)}
+.pod.p2 .podc{border-color:#cfd6e0}
+.pod.p3 .podc{border-color:#c98a4b}
+.podn{margin-top:4px;font-family:var(--font-label);font-weight:700;font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pods{width:100%;margin-top:4px;display:grid;place-items:center;font-style:normal;font-family:var(--font-display);font-size:22px;color:#3a2a00;border-radius:4px 4px 0 0;box-shadow:inset 0 4px 0 rgba(255,255,255,.4)}
+.pod.p1 .pods{height:58px;background:#ffd23f}
+.pod.p2 .pods{height:42px;background:#cfd6e0}
+.pod.p3 .pods{height:30px;background:#c98a4b}
+@media (max-height:700px){   /* a short phone: the podium shrinks so a board's first rows stay on screen */
+  .podium{gap:6px;margin:4px auto 4px}
+  .podm{font-size:15px;margin-bottom:-7px}
+  .podc{max-width:38px;border-radius:5px;border-width:1px;padding:2px 1px}
+  .podc b,.podc small,.podc.nil span{display:none}
+  .podn{font-size:11px;margin-top:1px}
+  .pods{font-size:11px;margin-top:1px}
+  .pod.p1 .pods{height:16px}.pod.p2 .pods{height:11px}.pod.p3 .pods{height:7px;font-size:0}
+  .profrow{padding:2px 10px;margin-bottom:4px}
+  .profrow .podc{width:24px}
+  .proftx small{display:none}
+}
+.profrow{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;margin:0 auto 10px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-align:left}
+.profrow .podc{width:38px;flex:none;border-width:1px;border-radius:5px;padding:2px 1px}
+.profrow .podc b,.profrow .podc small{display:none}
+.proftx{flex:1;min-width:0;display:flex;flex-direction:column}
+.proftx b{font-family:var(--font-label);font-size:14px}
+.proftx small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profgo{flex:none;font-family:var(--font-label);font-weight:700;font-size:13px;color:#ffd23f}
+.profgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:52vh;overflow-y:auto;padding:4px 2px}
+.profgrid .podc{max-width:none}
+/* v20: one look for the whole app (John, 2026-12-01: "inside the game modes its like 2 different skins of the app"): the Home tile's
+   shape on every button, chip, tab row and sheet: square corners, a solid fill, a dark lip. Retro keeps its own pixel skin. */
+body:not(.retro) .btn{border-radius:3px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+body:not(.retro) .btn:active{box-shadow:inset 0 -1px 0 rgba(0,0,0,.25);transform:translateY(2px)}
+body:not(.retro) .btn.alt{border:0;background:#1d2b4f;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4)}
+body:not(.retro) .ghost{border:0;border-radius:3px;background:#1d2b4f;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.4)}
+body:not(.retro) .ghost:active{box-shadow:inset 0 -1px 0 rgba(0,0,0,.4);transform:translateY(2px)}
+body:not(.retro) .pill{border-radius:3px}
+body:not(.retro) .seg{border:0;border-radius:3px;background:#1d2b4f;box-shadow:inset 0 -3px 0 rgba(0,0,0,.4)}
+body:not(.retro) .seg button{border-radius:2px}
+body:not(.retro) .sheet{border:0;border-radius:4px;background:#14213f;box-shadow:inset 0 -6px 0 rgba(0,0,0,.4),0 12px 40px rgba(0,0,0,.5)}
+/* v20 one look, pass 2: what the screen-by-screen audit found (2026-12-01). Shapes first, then text that was dim on the red page. */
+body:not(.retro) .pill{border:0!important;background:#14213f;box-shadow:inset 0 -3px 0 rgba(0,0,0,.4)}
+body:not(.retro) .form{border:0;border-radius:4px;background:#14213f;box-shadow:inset 0 -5px 0 rgba(0,0,0,.4)}
+body:not(.retro) .form.sel{background:#1d2b4f;box-shadow:inset 0 0 0 3px #ffd23f,inset 0 -6px 0 rgba(0,0,0,.4)}
+body:not(.retro) .fchip{border:0;border-radius:3px;background:#1d2b4f;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.4)}
+body:not(.retro) .fchip.sel{background:#ffd23f;color:#2a1d00;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+body:not(.retro) .respin,body:not(.retro) .thumb .respin,body:not(.retro) .spinbar .respin{border:0;border-radius:3px;background:#1d2b4f;color:#ffd23f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4)}
+body:not(.retro) .respin:disabled,body:not(.retro) .thumb .respin:disabled,body:not(.retro) .spinbar .respin:disabled{opacity:1;background:#1d2b4f;color:rgba(255,210,63,.55);box-shadow:inset 0 -4px 0 rgba(0,0,0,.4)}
+body:not(.retro) .spin{border-radius:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.35)}
+body:not(.retro) .decade{border:0;border-radius:4px;background:#1d2b4f;box-shadow:inset 0 -6px 0 rgba(0,0,0,.4)}
+body:not(.retro) .sheet .acf input{background-color:#1d2b4f}
+body:not(.retro) .shcard{border:0;border-radius:4px;background:#14213f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
+body:not(.retro) .hg-t,body:not(.retro) .hg-t.on{border:0;border-radius:3px;background:#1d2b4f;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+body:not(.retro) .ring-q{border:0;border-radius:4px;background:#1d2b4f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
+body:not(.retro) .home:has(.hc-top) .go[data-hol="board"] b,body:not(.retro) .home:has(.hc-top) .modes.hol .mode .go[data-hol="board"] small{color:#14213f;text-shadow:none}
+body:not(.retro) .search input,body:not(.retro) .acf input{border:0;border-radius:3px;background-color:#14213f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4)}
+body:not(.retro) .search input::placeholder,body:not(.retro) .acf input::placeholder{color:#c9d3ea;opacity:1}
+body:not(.retro) .game{border:0;border-radius:3px;background:#1d2b4f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4)}
+body:not(.retro) .game:not(.done):not(.W):not(.L){opacity:1;background:#14213f}
+body:not(.retro) .game.W{box-shadow:inset 4px 0 0 var(--win,#2fd27a),inset 0 -4px 0 rgba(0,0,0,.4)}
+body:not(.retro) .game.L{box-shadow:inset 4px 0 0 var(--loss,#ff5d6c),inset 0 -4px 0 rgba(0,0,0,.4)}
+body:not(.retro) .games.po .game.bye{opacity:1}
+body:not(.retro) .verdict{border:0;border-radius:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.3)}
+body:not(.retro) .ring-strip,body:not(.retro) .boosts,body:not(.retro) .ring-gronk,body:not(.retro) .ring-hg{border:0;border-radius:4px;background:#14213f;box-shadow:inset 0 -6px 0 rgba(0,0,0,.4)}
+body:not(.retro) .ring-tile{border:0;border-radius:3px;background:#1d2b4f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4)}
+body:not(.retro) .ring-tile.off{opacity:1;background:#14213f}
+body:not(.retro) .ring-tile.off .ring-nm{color:#9fb0d4}
+body:not(.retro) .mt-add{border:0;border-radius:3px;background:#1d2b4f;color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.4)}
+body:not(.retro) .bcard,body:not(.retro) .bcard.on{border:0;border-radius:4px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.35)}
+body:not(.retro) .bcard.on{box-shadow:inset 0 0 0 3px #ffd23f,inset 0 -5px 0 rgba(0,0,0,.35)}
+body:not(.retro) .bcard .bk{border-radius:3px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+body:not(.retro) .profrow{border:0;border-radius:4px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.35)}
+body:not(.retro) .elo-strip,body:not(.retro) .ntg-card,body:not(.retro) .ntg-c,body:not(.retro) .ntg-set,body:not(.retro) .ntg-hint{border:0;border-radius:3px;background:#1d2b4f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
+body:not(.retro) .elo-chip{border:0;border-radius:3px;background:#14213f;color:#ffd23f}
+body:not(.retro) .ntg-t{border-radius:2px}
+body:not(.retro) .ntg-bar{border-radius:1px;background:#0e1830}
+body:not(.retro) .ntg-bar>i{background:#ffd23f}
+body:not(.retro) .nn{border:0;border-radius:4px;background:radial-gradient(circle,rgba(255,255,255,.35) 0 1.4px,transparent 2px) 0 0/34px 34px,#14213f;box-shadow:inset 0 -6px 0 rgba(0,0,0,.4)}
+body:not(.retro) .nn-hint{border-radius:3px;background:#1d2b4f;box-shadow:inset 0 -3px 0 rgba(0,0,0,.4)}
+body:not(.retro) .nn-bar{border-radius:2px}
+body:not(.retro) .nn-b #nnnice{background:#1f8a4c;border:0;box-shadow:inset 0 -5px 0 rgba(0,0,0,.35)}
+body:not(.retro) .nn-b #nnbad{background:#c0222f;border:0;box-shadow:inset 0 -5px 0 rgba(0,0,0,.35)}
+body:not(.retro) .nn-b .btn{letter-spacing:.04em;font-size:14px}
+body:not(.retro) .nn-pos{border:0;border-radius:3px;background:#1d2b4f;color:#ffd23f}
+body:not(.retro) .advd{border:0;border-radius:3px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.35)}
+body:not(.retro) .advd.today{box-shadow:inset 0 -5px 0 rgba(0,0,0,.35),0 0 0 3px #ffd23f}
+body:not(.retro) .advd.open{box-shadow:inset 0 -5px 0 rgba(0,0,0,.35),inset 0 0 0 2px #ffd23f}
+body:not(.retro) .advsec{border-radius:4px}
+body.retro .home:has(.hc-top) .modes.hol .mode .go b{font-size:11px;line-height:1.6;padding-right:26px;text-shadow:0 2px 0 rgba(0,0,0,.25)}   /* Retro's pixel letters are wide: the Holidays tiles' names fit */
+body.retro[data-ev="winter"] .game:not(.done){opacity:.8}
+body:not(.retro) .toast{border:0;border-radius:3px;background:#14213f;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.45)}
+body[data-ev="winter"]:not(.retro) .hint,body[data-ev="winter"]:not(.retro) .label,body[data-ev="winter"]:not(.retro) .ring-skip,body[data-ev="winter"]:not(.retro) .ring-chk,body[data-ev="winter"]:not(.retro) .ring-stats,body[data-ev="winter"]:not(.retro) .mt-lab,body[data-ev="winter"]:not(.retro) .myteam-top,body[data-ev="winter"]:not(.retro) .myteam-ovr,body[data-ev="winter"]:not(.retro) .dl-meta,body[data-ev="winter"]:not(.retro) .game .wk,body[data-ev="winter"]:not(.retro) .bcard .bt,body[data-ev="winter"]:not(.retro) .lboard .msg{color:#fff5e0}
+body[data-ev="winter"]:not(.retro) #dlside .dl-h{color:#ffd23f!important}
+/* v20: the boxes at the top of Home in the tile look, and a red dot on Chat and Ideas for a post not seen yet (John, 2026-12-01) */
+body:not(.retro) .home .hometop .ghost,body:not(.retro) .home .hometop .rk-top,body:not(.retro) .home .hc-back{border:0;border-radius:3px;background:#1d2b4f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.4);color:#fff}
+body:not(.retro) .home .hometop .ghost:active,body:not(.retro) .home .hc-back:active{box-shadow:inset 0 -1px 0 rgba(0,0,0,.4);transform:translateY(2px)}
+.ideasbtn{position:relative}
+body:not(.retro) .home .hbtns .btn.alt{border:0;border-radius:3px;background:#1d2b4f;box-shadow:inset 0 -5px 0 rgba(0,0,0,.4);color:#fff}
+body:not(.retro) .home .hbtns .btn.alt.follow{background:#ffd23f;color:#3a2a00;box-shadow:inset 0 -5px 0 rgba(0,0,0,.22)}
+body:not(.retro) .home .hbtns .btn.alt:active{box-shadow:inset 0 -1px 0 rgba(0,0,0,.4);transform:translateY(2px)}
+.d17rows li.tapfr{cursor:pointer}
+.ideasbtn.dot::after,.chatbtn.dot:not([data-n])::after{content:"";position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 2px #fff}
+.hc-tile.hc-adv{min-height:0;padding:12px 14px 16px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.hc-tile.hc-adv .hc-tx b{font-size:30px}
+.hca-go{position:relative;z-index:1;flex:none;padding:8px 12px;border-radius:3px;background:#ffd23f;color:#3a2a00;font-family:var(--font-display);font-size:18px;white-space:nowrap}
+.hc-adv.done .hca-go{background:rgba(0,0,0,.3);color:#fff5e0}
 .hc-title{flex:1;padding:10px 14px;border-radius:3px;background:var(--c);box-shadow:inset 0 -5px 0 var(--d);color:#fff;font-family:var(--font-display);font-size:26px;text-transform:uppercase;text-align:center}
 .pullshow{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 80% at 50% 45%,#1a2a4a,#05070d 70%);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ps-card{position:relative;z-index:2;width:min(62vw,250px);animation:psin .35s cubic-bezier(.2,.9,.3,1.3)}
@@ -3126,7 +3274,7 @@ function renderHome(){
   if(!window.HOME_TABS) homeCards();   // v20: Home is a grid of mode tiles (John, 2026-11-29); HOME_TABS keeps the old tab row, which the suite still drives
   dpPoll();   // v12 lane P: finalize yesterday's podium, fetch this player's unclaimed Winner Packs
   if(acctOn()){ $("#acctbtn").onclick = openAcct; $("#ideasbtn").onclick = openIdeas; }
-  $("#chatbtn")?.addEventListener("click", openChat); chatBadge();   // v12 lane C; v15: the count of new replies to me
+  $("#chatbtn")?.addEventListener("click", openChat); chatBadge(); freshPoll();   // v12 lane C; v15: the count of new replies to me
   $("#frbtn")?.addEventListener("click", () => openFriends()); frBadge();   // v14 lane F: the dot asks the server at most once a minute
   if(MODE==="packs"){ $("#ringhome").onclick = renderRing; $("#mthome").onclick = renderMyTeam; }
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{ MODE=b.dataset.mode; store.set("seventeen-mode",MODE); renderHome(); });
@@ -3694,6 +3842,7 @@ async function d17TopFill(key){
   if(!rows){ box.innerHTML = `<p class="hint">The global board is offline.</p>`; return; }
   box.innerHTML = `<h3 class="cmp-h">Global today</h3>${rows.length ? `<ol class="d17rows">${rows.slice(0,100).map(x=>`<li${x.me?' class="me"':""}><span class="cn"></span><span class="num">${+x.w}-${+x.l}</span><span class="num">${fmtTime(+x.secs||0)}</span></li>`).join("")}</ol>` : `<p class="hint">No runs yet today.</p>`}`;
   box.querySelectorAll(".d17rows li").forEach((li,i)=>{ li.querySelector(".cn").textContent = `${i+1}. ${cleanName(rows[i].name) || "Player"}`; });
+  podium(box, rows.slice(0, 3).map(x=>cleanName(x.name) || "Player"), {p_board:"d17", p_day:key});
 }
 // ---------- The trivia day boards: TD Trivia's drive and NFL Trivia's names, one global board a game a day (supabase/trivia_runs.sql) ----------
 // Device-based like the Daily 17-0 board (signed out works) and gated by d17Global (never under a test hash, never with the cloud off). The
@@ -3732,7 +3881,7 @@ async function tvBoardFill(game, day){
     : `<ol class="d17rows${td ? " tdrows" : ""}">${rows.slice(0,100).map((x,i)=>`<li${x.me ? ' class="me"' : ""}><span class="cn">${i+1}. ${esc(cleanName(x.name) || "Player")}</span>${td
       ? `<span class="num">${+x.yds||0} yds</span><span class="num">${+x.pts||0} pts</span><span class="num">${TV_END[x.ending] || ""}</span>`
       : `<span class="num">${+x.got||0}/${+x.total||0}</span><span class="num">${Number.isFinite(x.secs) ? fmtTime(x.secs) : ""}</span>`}</li>`).join("")}</ol>`;
-  boxes.forEach(b=>b.innerHTML = html);
+  boxes.forEach(b=>{ b.innerHTML = html; if(rows) podium(b, rows.slice(0, 3).map(x=>cleanName(x.name) || "Player"), {p_board:"trivia", p_day:day, p_game:game}); });
 }
 // ---------- v12 lane P: Daily Packs (D5): three Easy Packs runs a day, tilted odds, signed in only, a day board and a podium of three ----------
 // A run is a Packs season on Easy (ratings, stats and years shown, three new packs) with S.dp = the Phoenix day key: it saves a run here
@@ -3876,7 +4025,7 @@ async function dpBoardFill(day){
   const rows = r.ok && Array.isArray(r.data) ? r.data.filter(Boolean).map((x,i)=>({...x, w:+x.w||0, l:+x.l||0, ovr:+x.ovr||0, secs:+x.secs||0, n:i})).sort((a,b)=>dpBetter(a,b) ? -1 : 1) : null;
   const html = !rows ? `<p class="hint">The board can't load right now.</p>` : !rows.length ? `<p class="hint">No runs yet today.</p>`
     : `<ol class="d17rows dprows">${rows.slice(0,100).map((x,i)=>`<li${x.me ? ' class="me"' : ""}><span class="cn">${i+1}. ${esc(cleanName(x.name) || "Player")}</span><span class="num">${x.w}-${x.l}</span><span class="num">${x.ovr} OVR</span><span class="num">${fmtTime(x.secs)}</span></li>`).join("")}</ol>`;
-  boxes.forEach(b=>b.innerHTML = html);
+  boxes.forEach(b=>{ b.innerHTML = html; if(rows) podium(b, rows.slice(0, 3).map(x=>cleanName(x.name) || "Player"), {p_board:"dp", p_day:day}); });
 }
 function dpBoardCard(){
   const all = dpLoad(), day = all.days[dpKey()] || {runs:[]}, best = dpBest(day.runs), used = dpUsed(day), nm = cleanName(getName());
@@ -5648,6 +5797,7 @@ function rankBoardRows(rows, k = seasonKey(), err = ""){
     : top.length ? `<ol class="d17rows rkrows">${top.map(x=>li(x, !!x.me)).join("")}${pin ? li({xp:cur ? s.sxp : h.xp}, true) : ""}</ol>` : `<p class="hint">No ranks yet.</p>`}`;
   box.querySelectorAll(".rkrows li").forEach((el,i)=>{ el.querySelector(".cn").textContent = i < top.length ? `${i+1}. ${cleanName(top[i].name) || "Player"}` : (cleanName(getName()) ? `${cleanName(getName())} (you)` : "You"); });
   box.querySelectorAll("[data-rks]").forEach(b=>b.onclick=()=>{ if(RK_S===+b.dataset.rks) return; RK_S = +b.dataset.rks; box.innerHTML = `<p class="hint">Loading the rank board...</p>`; rankBoardFill(); });
+  if(!err) podium(box, top.slice(0, 3).map(x=>cleanName(x.name) || "Player"), {p_board:"rank", p_season:k});
 }
 // ---------- Baby GOAT (Packs only; internal ids stay gronk/GRONK) ----------
 // Never pushed into PLAYERS, BY_SPIN or CARD_POOL, so Classic, Full Roster and search cannot find him. Art: window.GRONK.
@@ -6308,7 +6458,7 @@ function openCard(card, ctx="ring"){
         ${banked ? `<p class="cb-line num">${esc(banked)}</p>` : ""}
       </div>
     </div>
-    ${ctx==="shared" || ctx==="friend" ? `<p class="hint cv-shared" style="text-align:center;margin:10px 0 0">${ctx==="friend" ? "From a friend's Ring" : "Shared with you"}</p>` : ""}<div class="actions cv-actions"><button class="ghost" id="cvflip">Flip</button>${fam || card.gronk ? `<button class="ghost" id="cvshare">Share</button>` : ""}<button class="btn" id="cvclose">Close</button></div>
+    ${ctx==="shared" || ctx==="friend" ? `<p class="hint cv-shared" style="text-align:center;margin:10px 0 0">${ctx==="friend" ? "From a friend's Ring" : "Shared with you"}</p>` : ""}<div class="actions cv-actions"><button class="ghost" id="cvflip">Flip</button>${ctx==="ring" && key && !card.gronk && r ? `<button class="ghost" id="cvprof">${(m => m && m.k===key && m.ti===title ? "Profile card ✓" : "Make profile card")(profGet())}</button>` : ""}${fam || card.gronk ? `<button class="ghost" id="cvshare">Share</button>` : ""}<button class="btn" id="cvclose">Close</button></div>
   </div></div>`);
   const ov = $("#cardov"), big = ov.querySelector(".bigcard"), flip = () => big.classList.toggle("flipped");
   const onKey = e => { if(e.key==="Escape") close(); };
@@ -6316,6 +6466,7 @@ function openCard(card, ctx="ring"){
   const art = ov.querySelector(".mart"), fi = art && !reduce ? setInterval(()=>art.classList.toggle("f1"), 400) : 0;
   const close = () => { ov.remove(); document.removeEventListener("keydown", onKey); tiltStop(); clearInterval(fi); CARD_CLOSE = null; };
   CARD_CLOSE = close;
+  if($("#cvprof")) $("#cvprof").onclick = e => { profSet(card); e.currentTarget.textContent = "Profile card ✓"; toast(signedIn() ? "That's your profile card. Finish top 3 on a board and it stands on the podium." : "Saved. Sign in to show it on the global boards."); };
   ov.onclick = e => { if(e.target===ov) close(); };
   $("#cvclose").onclick = close; $("#cvclose").focus();
   $("#cvflip").onclick = flip; big.onclick = flip;
@@ -7399,6 +7550,7 @@ async function eloBoardFill(){
   const nm = cleanName(getName());
   box.innerHTML = `<h3 class="cmp-h">TD Trivia rating</h3><ol class="d17rows"><li class="me"><span class="cn"></span><span class="num">${eloFmt(me.r)}</span><span class="num">${me.n} plays</span></li>${rows.slice(0,100).map(x=>`<li><span class="cn"></span><span class="num">${eloFmt(+x.rating||0)}</span><span class="num">${+x.games||0} plays</span></li>`).join("")}</ol>${rows.length ? "" : `<p class="hint">No ratings yet.</p>`}`;
   box.querySelectorAll(".d17rows li").forEach((li,i)=>{ li.querySelector(".cn").textContent = i===0 ? `You${nm ? " (" + nm + ")" : ""}` : `${i}. ${cleanName(rows[i-1].name) || "Player"}`; });
+  podium(box, rows.slice(0, 3).map(x=>cleanName(x.name) || "Player"), {p_board:"elo"}, 1);
 }
 // The Me view's card: rating, best, and the provisional flag
 function eloBoardCard(){
@@ -7468,7 +7620,7 @@ function holFlush(){   // a plain insert a row, like tvFlush: a 409 means the ro
 // the earlier row). The top 3 of a game's day win a Christmas pack once the day is over (holiday_awards / holiday_claim, by device).
 const holYesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dlKey(d); };
 function holBoardHTML(tab="month", day=dlKey()){
-  const chips = `<div class="seg holchips" role="tablist">${[["month","Month"], ...HOL_BOARDS.map(g=>[g, {trivia:"Trivia", packs:"Packs", santa:"Santa", nice:"Nice"}[g]])].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-holtab="${k}">${l}</button>`).join("")}</div>`;
+  const chips = `<div class="seg holchips" role="tablist">${[["month","Season"], ...HOL_BOARDS.map(g=>[g, {trivia:"Trivia", packs:"Packs", santa:"Santa", nice:"Nice"}[g]])].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-holtab="${k}">${l}</button>`).join("")}</div>`;
   const days = tab==="month" ? "" : `<div class="seg holchips">${[[dlKey(),"Today"],[holYesterday(),"Yesterday"]].map(([k,l])=>`<button role="tab" aria-selected="${day===k}" data-holday="${k}">${l}</button>`).join("")}</div>`;
   if(d17Global()) setTimeout(() => holBoardFill(tab, day), 0);
   return `${chips}${days}<p class="hint">${tab==="month" ? `Every point from the five games, December 1 to January 1. You have ${holTotal()}.` : "Top 3 of the day win a Christmas pack. It waits on the Holidays tab the next day."}</p><div class="tvb" id="holb" data-tab="${tab}" data-day="${day}"><p class="hint">${d17Global() ? "Loading the board…" : "The global board needs the cloud, which is off here."}</p></div>`;
@@ -7481,9 +7633,13 @@ async function holBoardFill(tab, day){
   const rows = r.ok && Array.isArray(r.data) ? r.data.filter(Boolean) : null;
   box.innerHTML = !rows ? `<p class="hint">The board can't load right now.</p>` : !rows.length ? `<p class="hint">No points yet. Be the first.</p>`
     : `<ol class="d17rows">${rows.slice(0,100).map((x,i)=>`<li${x.me ? ' class="me"' : ""}><span class="cn">${i < 3 && tab!=="month" ? "🎁 " : ""}${i+1}. ${esc(cleanName(x.name) || "Player")}</span>${tab==="month" ? `<span class="num">${+x.days||0} d</span>` : ""}<span class="num">${+x.pts||0} pts</span></li>`).join("")}</ol>`;
+  if(rows) podium(box, rows.slice(0, 3).map(x=>cleanName(x.name) || "Player"), tab==="month" ? {p_board:"hol_top"} : {p_board:"hol_day", p_day:day, p_game:tab});
 }
+// A full screen like the Leaderboards, so it wears their Christmas page (John, 2026-12-01: "The Christmas board needs to look like the leaderboard as well").
 function holBoardSheet(tab="month", day=dlKey()){
-  $("#ov")?.remove(); holSheet("Christmas Board", holBoardHTML(tab, day), "", null, "#e8f1ff");
+  $("#ov")?.remove(); window.scrollTo(0, 0);
+  $("#app").innerHTML = `${header(`<button class="ghost" id="back">Home</button>`)}<section class="lboard boards holboard"><h2>Christmas Board</h2>${holBoardHTML(tab, day)}</section>`;
+  $("#back").onclick = renderHome; if($("#homebtn")) $("#homebtn").onclick = renderHome;
   document.querySelectorAll("[data-holtab]").forEach(b=>b.onclick=()=>holBoardSheet(b.dataset.holtab, day));
   document.querySelectorAll("[data-holday]").forEach(b=>b.onclick=()=>holBoardSheet(tab, b.dataset.holday));
 }
@@ -7543,8 +7699,17 @@ function homeCards(){
   }
   const tiles = HC.filter(c=>c[0]!=="holiday" || holOpen());
   seg.remove(); sub.remove();
-  modes.outerHTML = `<div class="hc-grid">${tiles.map(([k,label,sub,c,d])=>`<button class="hc-tile${k==="holiday" ? " wide hc-xmas" : ""}" data-hc="${k}" style="--c:${c};--d:${d}">${k==="holiday" ? `<i class="hcx-lights"></i><i class="hcx-cane"></i>${HC_SLEIGH}<span class="hcx-go">PLAY ›</span>` : ""}<span class="hc-tx"><b>${label}</b><small>${sub}</small></span></button>`).join("")}</div>`;
+  modes.outerHTML = `<div class="hc-grid">${tiles.map(([k,label,sub,c,d])=>`<button class="hc-tile${k==="holiday" ? " wide hc-xmas" : ""}" data-hc="${k}" style="--c:${c};--d:${d}">${k==="holiday" ? `<i class="hcx-lights"></i><i class="hcx-cane"></i>${HC_SLEIGH}<span class="hcx-go">PLAY ›</span>` : ""}<span class="hc-tx"><b>${label}</b><small>${sub}</small></span></button>${k==="holiday" ? holAdvTile() : ""}`).join("")}</div>`;
+  if($("#hcadv")) $("#hcadv").onclick = () => holAdventCal();
   document.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{ HC_PICK = MODE = b.dataset.hc; store.set("seventeen-mode", MODE); renderHome(); });
+}
+// Today's door, 1 to 25 (0 outside December 1 to 25; the test address plays door 1).
+const holDoorDay = () => { const md = mdOf(SEASON_NOW ?? Date.now()); return md >= "12-01" && md <= "12-25" ? +md.slice(3) : testHol() ? 1 : 0; };
+// The calendar's own Home tile, right under Holidays (John, 2026-12-01: "so they get their prize and pack everyday").
+function holAdvTile(){
+  const n = holDoorDay(); if(!n) return "";
+  const open = holToday().advent?.pts!=null;
+  return `<button class="hc-tile wide hc-adv${open ? " done" : ""}" id="hcadv" style="--c:#17783f;--d:#0e5229"><span class="hc-tx"><b>Advent Calendar</b><small>${open ? `Door ${n} opened · next door tomorrow` : `Door ${n} is ready · a free card inside`}</small></span><span class="hca-go">${open ? `${holDoors()} / 25` : "OPEN ›"}</span></button>`;
 }
 function holSheet(title, body, btn, go, c="#ff4d4d"){
   document.body.insertAdjacentHTML("beforeend", `<div class="overlay" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rt" style="--c:${c}"><h2 id="rt">${esc(title)}</h2>${body}<div class="actions">${btn ? `<button class="btn" id="holgo">${esc(btn)}</button>` : ""}<button class="btn alt" id="closeov">${btn ? "Not now" : "Got it"}</button></div></div></div>`);
@@ -7563,6 +7728,7 @@ function wireHolHome(){
   document.querySelectorAll("[data-hol]").forEach(b=>b.onclick=()=>{
     const g = b.dataset.hol, x = holToday()[g];
     if(g==="board") return holBoardSheet();
+    if(g==="advent") return holAdventCal();
     const [name,,c] = HOL_GAMES[g];
     if(x) return x.td && !x.god ? holSheet(name, `<p>Done for today: ${x.pts} points, and a touchdown. Your God pack is waiting.</p>`, "Open your God pack", () => holGodOpen(g), c)
       : holSheet(name, `<p>${x.pts!=null ? `Done for today: ${x.pts} points.` : "Today's try is spent."} A new one tomorrow.</p>`, "", null, c);
@@ -7576,9 +7742,57 @@ function holAdvent(){
   const md = mdOf(SEASON_NOW ?? Date.now()); if(!testHol() && !(md >= "12-01" && md <= "12-25")) return toast("The calendar's doors run December 1 to 25.");
   const z = SEASONS.find(x=>x.k==="xmas"), ring = loadRing(), keys = z.cards.filter(k=>k!==XMAS_SECRET && byKey().get(k)), fresh = keys.filter(k=>!(ring.p[k] && (ring.p[k].v||[]).some(t=>t.startsWith(z.name + ":"))));
   const k = (fresh.length ? fresh : keys)[rnd((fresh.length ? fresh : keys).length)], p = byKey().get(k), b = seasonBase(p);
-  ringBankCards([{p, t:b.t, d:b.d, ovr:z.ovr ? z.ovr[k] : b.ovr, v:seasonV(z, p, b, "ADVENT")}]); const pts = holScore("advent", 25);
-  holSheet("Door " + (testHol() && !(md >= "12-01" && md <= "12-25") ? 1 : +md.slice(3)), `<p><b>${esc(z.name)}: ${esc(p.name)}</b></p><p>${esc(z.lines[k] || "")}</p><p class="hint">In your Ring of Honor. +${pts} points.</p>${holSecretHTML()}`, "", null, "#5cb2ff");
-  $("#closeov").addEventListener("click", () => holSecret() || renderHome());
+  const card = {p, t:b.t, d:b.d, ovr:z.ovr ? z.ovr[k] : b.ovr, v:seasonV(z, p, b, "ADVENT")};
+  ringBankCards([card]); const pts = holScore("advent", 25); holMark("advent", {card:k}); advRemind();   // the door keeps its card, so the calendar can show it; today's reminders come off
+  pullShow([card], () => holAdventCal(`<p><b>${esc(z.name)}: ${esc(p.name)}</b></p><p>${esc(z.lines[k] || "")}</p><p class="hint">In your Ring of Honor.${holLive() ? ` +${pts} points.` : ""}</p>`));
+}
+// The calendar (John, 2026-12-01: "The advent calendar needs to show the players you pull"): 25 doors, an opened door shows its card,
+// today's door glows until it is opened. Doors opened before the card was kept show a gift.
+function holAdventCal(top=""){
+  const all = holLoad(), now = SEASON_NOW ?? Date.now(), y = new Date(now).getFullYear(), today = holDoorDay();
+  const door = n => { const a = all.days[`${y}-12-${String(n).padStart(2, "0")}`]?.advent, k = a?.card, u = k ? seasonURL(k, 2, "xmas") : "";
+    return a && a.pts!=null ? `<div class="advd open"><i>${n}</i>${u ? `<img src="${u}" alt="">` : k ? (L => helmetSVG(L.f, L.b[0]))(xmasLook(Math.max(0, xmasIx(k)))) : "🎁"}<small>${k ? esc((byKey().get(k)?.name || "").split(" ").slice(-1)[0]) : ""}</small></div>`
+      : `<div class="advd${n===today ? " today" : n < today ? " miss" : ""}">${n}</div>`; };
+  const open = holToday().advent?.pts!=null || (top && !holLive());
+  holSheet("Advent Calendar", `${top || `<p>${HOL_RULES.advent}</p>`}<div class="advgrid">${Array.from({length:25}, (_, i)=>door(i + 1)).join("")}</div>${holSecretHTML()}`, open || !today ? "" : "Open today's door", holAdvent, "#5cb2ff");
+  if(top) $("#closeov").addEventListener("click", () => holSecret() || renderHome());
+  else advRemind(true);
+}
+// Advent reminders (John, 2026-12-01: "a daily notification twice a day to people who haven't claimed their player for the day"). The app
+// only (@capacitor/local-notifications): the phone itself holds them, so no account and no server. Every door still to come gets two, at
+// 11 AM and 7 PM its own day; they are set again at each start and each time a door opens, and today's two come off once today's door is
+// open. Apple's sheet is asked the first time the calendar opens (ask); a no stays a no. Ids 1702 to 1751.
+// v20: three reminders the phone holds itself, set again at every start, so each player gets them on his own clock (John, 2026-12-01:
+// "when you haven't played in 2+ days", "person specific like when daily challenges reset for them"): tomorrow at 9 AM, the new Daily
+// games; 48 hours after this start (moved to 10 AM when that lands at night), a come-back line; one more five days out. Opening the game
+// replaces all three, so a player who plays every day only ever sees the morning one. Never asks: it rides on a yes given elsewhere. Ids 1801 to 1803.
+async function playRemind(){
+  const P = window.Capacitor?.Plugins?.LocalNotifications; if(!P || testWin()) return;
+  try{
+    const s = await P.checkPermissions(); if(s.display!=="granted") return;
+    try{ await P.cancel({notifications:[1801, 1802, 1803].map(id=>({id}))}); }catch(e){}
+    const now = new Date(), at9 = n => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n, 9), away = new Date(now.getTime() + 48*36e5);
+    if(away.getHours() < 9 || away.getHours() >= 21){ if(away.getHours() >= 21) away.setDate(away.getDate() + 1); away.setHours(10, 0, 0, 0); }
+    await P.schedule({notifications:[
+      {id:1801, title:"17-0", body:"Today's Daily games are up. One try each.", schedule:{at:at9(1), allowWhileIdle:true}},
+      {id:1802, title:"17-0", body:"It's been 2 days. Your next perfect season is waiting.", schedule:{at:away, allowWhileIdle:true}},
+      {id:1803, title:"17-0", body:"New packs are waiting. Come draft a 17-0.", schedule:{at:new Date(at9(5).getTime() + 9*36e5), allowWhileIdle:true}}]});
+  }catch(e){}
+}
+async function advRemind(ask){
+  const P = window.Capacitor?.Plugins?.LocalNotifications; if(!P || testWin() || !holLive()) return;
+  try{
+    let s = await P.checkPermissions();
+    if(s.display!=="granted"){ if(!ask || s.display==="denied") return; s = await P.requestPermissions(); if(s.display!=="granted") return; playRemind(); }
+    const old = ((await P.getPending()).notifications || []).filter(n=>n.id >= 1700 && n.id < 1800);
+    if(old.length) await P.cancel({notifications:old.map(n=>({id:n.id}))});
+    const now = new Date(SEASON_NOW ?? Date.now()), y = now.getFullYear(), done = holToday().advent?.pts!=null, list = [];
+    for(let d = 1; d <= 25; d++) [[11, "Today's door is ready. Open it for your free Christmas card."], [19, "Last call for today's door. Open all 25 for the big prize."]].forEach(([h, body], i)=>{
+      const at = new Date(y, 11, d, h);
+      if(at > now && !(done && now.getMonth()===11 && d===now.getDate())) list.push({id:1700 + d*2 + i, title:"17-0 Advent Calendar", body, schedule:{at, allowWhileIdle:true}});
+    });
+    if(list.length) await P.schedule({notifications:list});
+  }catch(e){}
 }
 // The secret card (John, 2026-11-29: "If you log into our game for the 25 days straight you should be rewarded a 100 overall... Keep
 // him a secret"): every door, December 1 to 25 of one year, opened on its own day. Given once a year, banked in the Ring, shown with
@@ -7711,12 +7925,18 @@ function renderNice(){
 // three others of the same position group from within six years, in a shuffled order. Ten seconds a question, paid like Naughty or
 // Nice (nnPts). Only the date and the stat line show: no teams (John, 2026-11-29). The typed drive (renderHolTrivia) stays in the file, unused.
 const HMC_N = 10;
+// Each day reads on from where the day before stopped, so a stat line never comes back on a later day (John, 2026-12-01: "make sure
+// the questions are different each day"; a fixed start of day x 10 let a skipped line slide into the next day's ten).
+const hmcPool = r => [...new Set(THOL20.mc.filter(x=>x[4]===r[4] && x[0]!==r[0] && Math.abs(x[5]-r[5]) <= 6).map(x=>x[0]))];
+function hmcRows(d){
+  const L = THOL20.mc; let i = 0, out = [];
+  for(let k = 0; k <= d; k++){ out = []; for(; out.length < HMC_N && i < L.length*2; i++){ const r = L[i % L.length]; if(!out.some(x=>x[0]===r[0]) && hmcPool(r).length >= 3) out.push(r); } }
+  return out;
+}
 function hmcDeal(key){
-  const L = THOL20.mc, d = holDayIx(key), R = rbRng(+key.replace(/-/g,"") + 7), out = [];
-  for(let i = 0; out.length < HMC_N && i < L.length; i++){
-    const r = L[(d*HMC_N + i) % L.length]; if(out.some(q=>q.r[0]===r[0])) continue;
-    const pool = [...new Set(L.filter(x=>x[4]===r[4] && x[0]!==r[0] && Math.abs(x[5]-r[5]) <= 6).map(x=>x[0]))];
-    if(pool.length < 3) continue;
+  const R = rbRng(+key.replace(/-/g,"") + 7), out = [];
+  for(const r of hmcRows(holDayIx(key))){
+    const pool = hmcPool(r);
     const wrong = []; while(wrong.length < 3){ const w = pool[Math.floor(R()*pool.length)]; if(!wrong.includes(w)) wrong.push(w); }
     const opts = [r[0], ...wrong].map(x=>[R(), x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
     out.push({r, opts});
@@ -8758,6 +8978,7 @@ async function pushSave(){   // only from inside the queue
 // Pull the save row, merge into local, push when the cloud lacks anything (or a push is queued). Resolves {added, changed} or null.
 function cloudSync(){
   if(testWin() || !signedIn()) return Promise.resolve(null);
+  profBoot();   // v20: the profile card, once a sign-in
   if(getPending().scores) syncScores();
   return clQueue(async () => {
     if(testWin() || !signedIn()) return null;
@@ -9080,6 +9301,66 @@ const LB_TABS = [["seasons","Seasons"],["daily","Daily"],["more","More"]];
 const LB_AREA = {packs:"seasons", classic:"seasons", full:"seasons", daily:"daily", d17:"daily", td:"daily", nt:"daily", dp:"daily", ring:"more", ranks:"more", elo:"more"};
 const LB_DAY = [["d17","17-0"],["dp","Packs"],["td","TD Trivia"],["nt","NFL Trivia"]];
 const lbKey = () => testWin() ? "seventeen-lbtab-test" : "seventeen-lbtab";
+// ---------- v20: the profile card and the podium (supabase/v20-profile-card.sql) ----------
+// John, 2026-12-01: "the ability for players to use their fav cards as their profile pick so we can have a top 3 at the top of each
+// leaderboard like a podium". The pick is made in the Ring of Honor's card view and kept as {k, ti, o}: the card's key, its title ("" for
+// a base card) and its rating. Signed in, it goes to the server with this device's id (the day boards go by device). Every global board
+// draws its top three on a podium: gold in the middle, silver and bronze a step lower, each under the card its player picked (a blank
+// card for a player with none). A tap opens the card. A past day or season draws the same way, with the card each player wears now.
+const profKey = () => testWin() ? "seventeen-profile-test" : "seventeen-profile";
+const profGet = () => { const c = store.get(profKey(), null); return c && typeof c.k==="string" ? c : null; };
+const PROF = {uid:null, cards:[]};
+function profCard(pc){   // {k, ti, o} from anyone -> a card the card view can draw, or null
+  try{ const p = pc && typeof pc.k==="string" && byKey().get(pc.k); if(!p || p.unit) return null;
+    const c = ringCard(p, {o:Math.max(40, Math.min(100, Math.round(+pc.o) || 70)), v:typeof pc.ti==="string" && pc.ti ? [pc.ti] : []}); delete c.r; return c; }catch(e){ return null; }
+}
+// Until a player picks, his best card stands in (John, 2026-12-01: "for now just fill it with their best player"): the highest rated
+// player in his Ring, sent with a:1 so a real pick on another phone wins over it.
+function profCards(){ return Object.entries(loadRing().p).map(([k, r])=>({p:byKey().get(k), r})).filter(x=>x.p && !x.p.unit && x.r).sort((a, b)=>(+b.r.o||0) - (+a.r.o||0)); }
+function profBest(){ const x = profCards()[0]; if(!x) return null; try{ const c = ringCard(x.p, x.r); return {k:ringKey(x.p), ti:(c.v && c.v.title) || c.legend || "", o:c.ovr, a:1}; }catch(e){ return null; } }
+const profMine = () => profGet() || profBest();
+function podTile(c, attr=""){
+  if(!c) return `<div class="podc nil"><span>17–0</span></div>`;
+  const p = c.p, v = c.v, fam = v ? v.fam : "", [, , c1, c2] = TEAMS[c.t] || [,,"#28406a","#93a6c4"];
+  const art = p.pos==="HC" ? coachSVG(c1,c2) : (fam==="mythic" && mythArt(p, 2) || isSeasonFam(fam) && seasonArt(p, 2, fam) || sprImg(p, {team:c.t, hof:true, scale:2, look:v ? {cue:POSE_CUE[v.pose]} : undefined})) || helmetSVG(c1,c2);
+  return `<button class="podc" ${attr} style="--c1:${c1};--c2:${c2}" aria-label="${esc(p.name)}"><b class="num">${c.ovr}</b>${art}<small>${esc(p.name.split(" ").slice(-1)[0])}</small></button>`;
+}
+// The row at the top of the Leaderboards (John, 2026-12-01: "at top of the leaderboard somewhere where they pick the player") and its picker: the Ring's cards, best first.
+function profRowHTML(){ const c = profCard(profMine()); return c ? `<button class="profrow" id="profpick">${podTile(c, 'tabindex="-1"').replace("<button", "<span").replace("</button>", "</span>")}<span class="proftx"><b>Your podium card</b><small>${esc(c.p.name)} · tap to change</small></span><span class="profgo">Change ›</span></button>` : ""; }
+function profPick(){
+  const list = profCards().slice(0, 90).map(x=>{ try{ return ringCard(x.p, x.r); }catch(e){ return null; } }).filter(Boolean);
+  document.body.insertAdjacentHTML("beforeend", `<div class="overlay" id="ov"><div class="sheet profsheet" role="dialog" aria-modal="true" aria-labelledby="rt"><h2 id="rt">Your podium card</h2><p class="hint">Finish top 3 on any board and this card stands on the podium.</p><div class="profgrid">${list.map((c, i)=>podTile(c, `data-prof="${i}"`)).join("")}</div><div class="actions"><button class="btn alt" id="closeov">Close</button></div></div></div>`);
+  const close = () => $("#ov")?.remove();
+  $("#closeov").onclick = close; $("#ov").onclick = e => { if(e.target.id==="ov") close(); };
+  document.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{ profSet(list[+b.dataset.prof]); close(); if(document.querySelector(".lboard.boards")) renderBoards(); toast("That's your podium card."); });
+}
+function profSend(pc){ if(testWin() || !signedIn()) return; const d = store.get("seventeen-device", ""); return api("/rest/v1/rpc/profile_card_set", {method:"POST", body:{p_card:pc || null, p_device:/^[0-9a-f-]{36}$/i.test(d) ? d : null}}); }
+function profSet(card){ const pc = {k:ringKey(card.p), ti:(card.v && card.v.title) || card.legend || "", o:card.ovr}; store.set(profKey(), pc); profSend(pc); }
+async function profBoot(){   // once a sign-in: this device's pick, else the pick made on another phone, else the best card; the device is tied either way
+  if(testWin() || !signedIn() || PROF.uid===myId()) return; PROF.uid = myId();
+  const mine = profGet(); if(mine) return profSend(mine);
+  const r = await api("/rest/v1/rpc/profile_card_get", {method:"POST", body:{}});
+  if(r.ok && r.data && typeof r.data.k==="string" && !r.data.a && !profGet()){ store.set(profKey(), r.data); return profSend(null); }
+  profSend(profBest());
+}
+function podCardHTML(pc, i){ const c = PROF.cards[i] = profCard(pc); return podTile(c, `data-podc="${i}"`); }
+const podiumHTML = (names, cards) => `<div class="podium">${[1, 0, 2].filter(i=>names[i]!=null).map(i=>`<div class="pod p${i+1}"><span class="podm">${["🥇","🥈","🥉"][i]}</span>${podCardHTML(cards[i], i)}<span class="podn">${esc(names[i])}</span><i class="pods">${i+1}</i></div>`).join("")}</div>`;
+// box: the element a board's list was just drawn in; names: its top three, best first; q: podium()'s arguments for that board.
+async function podium(box, names, q, off=0){
+  if(!box || !names.length) return;
+  // A tap on another player's row offers a friend request (John, 2026-12-01: "click the name and add friends"). off: rows above place 1.
+  if(signedIn() && !testWin()) box.querySelectorAll("ol.d17rows:not(.gbpin) > li").forEach((li, i)=>{ const place = i + 1 - off; if(place < 1 || li.classList.contains("me")) return;
+    li.classList.add("tapfr"); li.onclick = () => frTap((li.querySelector(".cn")?.textContent || "").replace(/^\D*\d+\.\s*/, "") || "Player", {...q, p_place:place}); });
+  const tok = box._pod = (box._pod || 0) + 1;
+  const paint = cards => { box.querySelector(".podium")?.remove(); const at = box.querySelector("ol"); if(!at) return; at.insertAdjacentHTML("beforebegin", podiumHTML(names, cards));
+    box.querySelectorAll("[data-podc]").forEach(b=>b.onclick=()=>{ const c = PROF.cards[+b.dataset.podc]; if(c) openCard(c, "podium"); }); };
+  paint([]);
+  if(testWin() || !cloudOn()) return;
+  const r = await api("/rest/v1/rpc/podium", {method:"POST", auth:false, body:q});
+  if(!box.isConnected || box._pod!==tok || !r.ok || !Array.isArray(r.data)) return;
+  const cards = []; r.data.forEach(x=>{ if(x && x.place >= 1 && x.place <= 3) cards[x.place - 1] = x.card; });
+  if(cards.some(Boolean)) paint(cards);
+}
 function lbState(){ const s = store.get(lbKey(), null) || {};
   return {tab:LB_TABS.some(t=>t[0]===s.tab) ? s.tab : "seasons", view:s.view==="global" ? "global" : "me", mode:MODES[s.mode] ? s.mode : "packs", level:LEVELS[s.level] ? s.level : "beginner",
     dboard:LB_DAY.some(t=>t[0]===s.dboard) ? s.dboard : "d17", sort:s.sort==="most" ? "most" : "fast"}; }
@@ -9146,6 +9427,7 @@ function renderBoards(area, view){
   $("#app").innerHTML = `${header(`${lookBtn()}<button class="ghost" id="back">Home</button>`)}
   <section class="lboard boards">
     <h2>Leaderboards</h2>
+    ${profRowHTML()}
     <div class="lbbar">${seg(LB_TABS, tab, "lbtab", "Leaderboard")}${lbCloud() ? seg([["global","Global"],["me","Me"]], v, "lbview", "Board", " lbview") : ""}</div>
     ${body}
     ${(id => id ? `<p class="disc">Device id ${esc(String(id).slice(0, 8))}. Quote it to have this device's play stats deleted (see Privacy).</p>` : "")(evOn() ? store.get("seventeen-device", "") : "")}
@@ -9153,6 +9435,7 @@ function renderBoards(area, view){
   if(v==="global" && tab==="daily" && db==="d17" && d17Global()){ wireD17Name(); d17TopFill(dlKey()); }
   if(v==="global" && tab==="seasons" && signedIn()) lbSeasonsFill(st.mode, st.level, st.sort);
   $("#back").onclick = renderHome; $("#homebtn").onclick = renderHome; wireLook();
+  if($("#profpick")) $("#profpick").onclick = profPick;
   wireSignIn("lbsignin", () => renderBoards(null, "global"));
   document.querySelectorAll("[data-lbtab]").forEach(b=>b.onclick=()=>{ lbSet({tab:b.dataset.lbtab}); renderBoards(); });
   document.querySelectorAll("[data-lbview]").forEach(b=>b.onclick=()=>{ lbSet({view:b.dataset.lbview}); renderBoards(); });
@@ -9184,11 +9467,12 @@ async function lbSeasonsFill(mode, level, sort){
   const li = (x, rank) => `<li${x.user_id===uid ? ' class="me"' : ""}><span class="cn">${rank}. ${esc(label(x))}</span><span class="num">${pf(x) ? `<b>${pf(x)}</b>` : `<small class="gbx">${lbNum(x.w)}-${lbNum(x.l)}</small>`}</span><span class="num">${fmtTime(lbNum(x.secs))}</span><span class="num gbgp">${lbNum(x.played) || ""}</span></li>`;
   box.innerHTML = rows.length ? `<ol class="d17rows gbrows">${rows.map((x,i)=>li(x, i+1)).join("")}</ol>${pin ? `<ol class="d17rows gbpin">${li(pin, "50+")}</ol>` : ""}`
     : `<p class="hint">No ${MODES[mode].label} ${LEVELS[level].label} runs on the global board yet. Finish a season to get on it.</p>`;
+  podium(box, rows.slice(0, 3).map(label), {p_board:most ? "seasons_most" : "seasons_fast", p_mode:mode, p_level:level});
   const ol = box.querySelector(".gbrows"); if(!ol) return;
   const pinH = (box.querySelector(".gbpin")||{offsetHeight:0}).offsetHeight;
-  ol.style.maxHeight = Math.max(150, Math.floor(innerHeight - ol.getBoundingClientRect().top - pinH - 16)) + "px";
+  ol.style.maxHeight = Math.max(104, Math.floor(innerHeight - ol.getBoundingClientRect().top - pinH - 16)) + "px";
   const over = document.documentElement.scrollHeight - innerHeight;   // the screen's bottom padding and the device line: trim until the page itself does not scroll
-  if(over > 0) ol.style.maxHeight = Math.max(150, ol.clientHeight - over) + "px";
+  if(over > 0) ol.style.maxHeight = Math.max(104, ol.clientHeight - Math.ceil(over) - 1) + "px";   // 104: three rows, under the podium on a short phone
 }
 const lbNum = v => Number.isFinite(+v) ? Math.max(0, Math.round(+v)) : 0;
 
@@ -9476,6 +9760,19 @@ function frErr(r, what){
 function frBtnHTML(){ return acctOn() ? `<button class="ghost frbtn${FR.badge.dot ? " dot" : ""}" id="frbtn" aria-label="${FR.badge.dot ? "Friends: something new" : "Friends"}"><span>Friends</span></button>` : ""; }
 const frBadgeOk = () => signedIn() && (!(testWin() || /^#test-/.test(location.hash)) || /example\.invalid/.test(CLOUD.url));
 function frDot(){ const b = $("#frbtn"); if(b){ b.classList.toggle("dot", FR.badge.dot); b.setAttribute("aria-label", FR.badge.dot ? "Friends: something new" : "Friends"); } }
+// v20: a friend request from a tap on a name (Chat) or a board row, no code needed (supabase/v20-profile-card.sql, friend_request_ref).
+// body: {p_chat} or {p_board, p_place, ...}. mention: Chat's old name tap, kept as a second button.
+function frTap(name, body, mention){
+  if(!signedIn()) return;
+  $("#frtap")?.remove();
+  document.body.insertAdjacentHTML("beforeend", `<div class="overlay" id="frtap" style="z-index:95"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="frat"><h2 id="frat">${esc(name)}</h2><p>Send ${esc(name)} a friend request?</p><div class="actions"><button class="btn" id="frayes">Add friend</button>${mention ? `<button class="btn alt" id="framen">@ Mention</button>` : ""}<button class="btn alt" id="frano">Not now</button></div></div></div>`);
+  const shut = () => $("#frtap")?.remove();
+  $("#frano").onclick = shut; $("#frtap").onclick = e => { if(e.target.id==="frtap") shut(); };
+  if(mention) $("#framen").onclick = () => { shut(); mention(); };
+  $("#frayes").onclick = async () => { shut(); track("friend", {extra:{step:"tap"}});
+    const r = await frCall("friend_request_ref", body), x = r.ok && frRows(r)[0];
+    toast(!r.ok ? frErr(r) : !x || x.status==="no_match" ? "That player can't get friend requests yet." : x.status==="friends" ? `You and ${cleanName(x.name) || "that player"} are friends now.` : "Friend request sent."); FR.badge.at = 0; };
+}
 async function frBadge(){
   if(!frBadgeOk()){ FR.badge = {at:0, dot:false}; return frDot(); }
   if(dmLive()) return frDot();   // v14 lane D: an open thread reads its own messages as they come; they never raise the dot
@@ -9801,7 +10098,7 @@ function ideaErr(r){
   return /too_soon/.test(m) ? "One idea every 10 minutes. Try again soon." : /banned_word/.test(m) ? "That word is not allowed" : /bad_length/.test(m) ? "Ideas are 3 to 140 characters." : /not_signed_in/.test(m) ? "Sign in to do that." : "Couldn't do that: "+m;
 }
 function ideaKey(e){ if(e.key === "Escape") closeIdeas(); }
-function closeIdeas(){ $("#ideasov")?.remove(); removeEventListener("keydown", ideaKey); }
+function closeIdeas(){ if($("#ideasov")) freshPoll(true, "ideas"); $("#ideasov")?.remove(); removeEventListener("keydown", ideaKey); }
 function openIdeas(){
   closeIdeas(); IDEAS.list = null; IDEAS.err = "";
   const on = signedIn(), ov = document.createElement("div"); ov.className = "overlay"; ov.id = "ideasov";
@@ -10082,7 +10379,24 @@ async function chatAtPoll(){
 function chatAtSeen(){ if(CHAT_AT.max) store.set(AT_KEY, Math.max(+store.get(AT_KEY, 0) || 0, CHAT_AT.max)); CHAT_AT.n = 0; }
 document.addEventListener("click", e => { const b = e.target.closest?.("#chlist .chhd > b"), t = b && $("#chtx"); if(!t) return;
   const n = cleanName(b.textContent).replace(/ /g, ""); if(!n) return; const at = "@" + n + " ";
-  if(!t.value.includes(at.trim()) && t.value.length + at.length <= 200){ t.value = (t.value && !/\s$/.test(t.value) ? t.value + " " : t.value) + at; t.dispatchEvent(new Event("input")); } t.focus(); });
+  const men = () => { if(!t.value.includes(at.trim()) && t.value.length + at.length <= 200){ t.value = (t.value && !/\s$/.test(t.value) ? t.value + " " : t.value) + at; t.dispatchEvent(new Event("input")); } t.focus(); };
+  const id = +b.closest("[data-id]")?.dataset.id;   // v20: another player's name offers a friend request, with the mention beside it
+  if(signedIn() && id && b.parentElement.querySelector(".chmore")) return frTap(cleanName(b.textContent) || "Player", {p_chat:id}, men);
+  men(); });
+// v20: a red dot on Chat and Ideas when there is a post this device has not seen (supabase/v20-fresh.sql answers the newest id of each).
+// Asked at most once a minute from Home; opening or closing a sheet marks its posts seen. The first answer ever marks everything seen.
+const FRESH = {at:0, ok:false, off:false, chat:0, ideas:0};
+const seenKey = () => testWin() ? "seventeen-seen-test" : "seventeen-seen";
+function freshDot(){ const s = store.get(seenKey(), null); [["ideas", $("#ideasbtn")], ["chat", $("#chatbtn")]].forEach(([k, b])=>{ if(b) b.classList.toggle("dot", !!s && FRESH.ok && FRESH[k] > (+s[k] || 0)); }); }
+async function freshPoll(force, seen){
+  if(FRESH.off || testWin() || !cloudOn() || !acctOn()) return;
+  if(force || Date.now() - FRESH.at >= 60000){ FRESH.at = Date.now(); const r = await api("/rest/v1/rpc/fresh_ids", {method:"POST", auth:false, body:{}});
+    if(r.ok && r.data && typeof r.data==="object"){ FRESH.ok = true; FRESH.chat = +r.data.chat || 0; FRESH.ideas = +r.data.ideas || 0; } else if(r.status===404) FRESH.off = true; }
+  if(!FRESH.ok) return;
+  const s = store.get(seenKey(), null) || {chat:FRESH.chat, ideas:FRESH.ideas};
+  if(seen) s[seen] = Math.max(+s[seen] || 0, FRESH[seen]);
+  store.set(seenKey(), s); freshDot();
+}
 const chatN = () => CHAT.badge.n + CHAT_AT.n;
 const chatLbl = () => !chatN() ? "Chat" : !CHAT_AT.n ? `Chat: ${CHAT.badge.n} new ${CHAT.badge.n===1 ? "reply" : "replies"} to you`
   : `Chat: ${chatN()} new for you (${CHAT.badge.n} ${CHAT.badge.n===1 ? "reply" : "replies"}, ${CHAT_AT.n} ${CHAT_AT.n===1 ? "mention" : "mentions"})`;
@@ -10105,7 +10419,7 @@ const chatLive = () => !!document.querySelector("#ov.chatov");
 function chatStop(){ clearInterval(CHAT.timer); CHAT.timer = null; }
 function chatPoll(){ chatStop(); if(chatLive() && document.visibilityState!=="hidden") CHAT.timer = setInterval(() => { if(chatLive()) chatFetch(); else chatStop(); }, 5000); }
 function chatKey(e){ if(e.key==="Escape" && !$("#cardov")) chatClose(); }
-function chatClose(){ chatStop(); document.querySelector("#ov.chatov")?.remove(); removeEventListener("keydown", chatKey); }
+function chatClose(){ chatStop(); if(chatLive()) freshPoll(true, "chat"); document.querySelector("#ov.chatov")?.remove(); removeEventListener("keydown", chatKey); }
 const chatAge = ts => { const s = Math.max(0, (Date.now() - Date.parse(ts)) / 1000);
   return s < 60 ? "now" : s < 3600 ? Math.floor(s/60)+"m" : s < 86400 ? Math.floor(s/3600)+"h" : Math.floor(s/86400)+"d"; };
 const chatInt = v => Number.isInteger(v) && v >= 0 && v <= 999;
@@ -10435,7 +10749,7 @@ async function pushAsk(){
   if(!await pushReady() || !ok()) return;
   pushSet({asked:Date.now(), n:st.n + 1});
   document.body.insertAdjacentHTML("beforeend", `<div class="overlay pushov" id="pushov"><div class="sheet pushask" role="dialog" aria-modal="true" aria-labelledby="pushtt">
-    <p id="pushtt">Want a notification when someone replies, messages you or adds you as a friend?</p>
+    <p id="pushtt">Want a notification when someone replies, mentions you, messages you, adds you as a friend or takes your podium spot?</p>
     <div class="actions"><button class="btn" id="pushyes">Yes, notify me</button><button class="btn alt" id="pushno">Not now</button></div></div></div>`);
   const shut = () => $("#pushov")?.remove();
   $("#pushno").onclick = shut; $("#pushov").onclick = e => { if(e.target.id==="pushov") shut(); };
@@ -10444,7 +10758,7 @@ async function pushAsk(){
 async function pushYes(){
   const P = pushWire(); if(!P) return;
   let s = null; try{ s = await P.requestPermissions(); }catch(e){}
-  if(s && s.receive==="granted"){ pushSet({on:true}); try{ await P.register(); }catch(e){} }
+  if(s && s.receive==="granted"){ pushSet({on:true}); try{ await P.register(); }catch(e){} playRemind(); advRemind(); }
   else { pushSet({on:false}); toast("Notifications are off for 17-0 in iPhone Settings."); }
   if($("#acct")) renderAcct();
 }
@@ -10460,6 +10774,7 @@ function pushOpen(d){
     if(d.t==="reply" && Number.isSafeInteger(id) && id > 0) pushChat(id);
     else if(d.t==="dm" && frCode(c)){ chatClose(); openFriends(); openDM(c, d.n); }
     else if(d.t==="friend"){ chatClose(); openFriends(); }
+    else if(d.t==="podium"){ chatClose(); renderBoards(null, "global"); }   // v20: a podium spot lost
   }; go();
 }
 async function pushChat(id){   // chatGo once the list has loaded: an earlier jump would put the thread in twice
@@ -10473,6 +10788,7 @@ const DISCLAIMER = "Unofficial fan game. Not affiliated with the NFL, NFLPA, any
 renderHome(); firstRunPick();
 appleWebReturn().catch(e => console.warn("[cloud] Apple web return", e));   // a Sign in with Apple round trip lands here (2026-11-07)
 linkBoot();   // v14 lane S: ?c= / ?f= and the app's incoming links, once Home is up
+advRemind(); playRemind();   // v20: the Advent reminders, set again for the doors still to come; the daily and come-back reminders
 pushBoot();   // v17: the push listeners (a cold-start tap is held for them) and the start-up register
 setTimeout(cloudBoot, 0);   // after Home is on screen: never blocks it
 // Offline cache on the hosted web only (never file:// or the Capacitor app, which has no service worker).
